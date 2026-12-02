@@ -30,7 +30,9 @@ class MigrateSpringActuatorTest implements RewriteTest {
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("org.openrewrite.quarkus.spring.MigrateSpringActuator")
           .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "micrometer-core-1", "micrometer-registry-prometheus-1", "simpleclient-0"));
+            "micrometer-core-1",
+            "micrometer-registry-prometheus-1",
+            "simpleclient-0"));
     }
 
     @DocumentExample
