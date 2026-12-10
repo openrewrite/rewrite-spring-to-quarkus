@@ -108,7 +108,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
 
             @Override
             public J visitClassDeclaration(J.ClassDeclaration classDecl, ExecutionContext ctx) {
-                getCursor().putMessage(RESOURCE, WebToJaxRs.isResource(classDecl) && WebToJaxRs.hasSingleClassPath(classDecl));
+                getCursor().putMessage(RESOURCE, WebToJaxRs.isResource(getCursor()) && WebToJaxRs.hasSingleClassPath(classDecl));
                 return super.visitClassDeclaration(classDecl, ctx);
             }
 
