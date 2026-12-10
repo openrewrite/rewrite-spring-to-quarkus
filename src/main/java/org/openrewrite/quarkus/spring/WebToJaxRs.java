@@ -17,6 +17,7 @@ package org.openrewrite.quarkus.spring;
 
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
+import org.openrewrite.Cursor;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
@@ -26,6 +27,7 @@ import org.openrewrite.java.AnnotationMatcher;
 import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.RemoveAnnotationVisitor;
 import org.openrewrite.java.search.UsesType;
+import org.openrewrite.java.service.AnnotationService;
 import org.openrewrite.java.tree.*;
 import org.openrewrite.marker.Markers;
 import org.openrewrite.marker.SearchResult;
@@ -74,7 +76,7 @@ public class WebToJaxRs extends Recipe {
                         List<J.Annotation> annotations = classDecl.getLeadingAnnotations();
                         J.Annotation controller = find(annotations, CONTROLLER_MATCHER);
                         J.Annotation requestMapping = find(annotations, REQUEST_MAPPING_MATCHER);
-                        boolean resource = isResource(classDecl);
+                        boolean resource = isResource(getCursor());
                         if (!resource && controller != null && find(annotations, FEIGN_CLIENT_MATCHER) == null &&
                             classDecl.getBody().getStatements().stream().anyMatch(s -> s instanceof J.MethodDeclaration &&
                                     findMapping(((J.MethodDeclaration) s).getLeadingAnnotations()) != null)) {
@@ -201,7 +203,8 @@ public class WebToJaxRs extends Recipe {
         );
     }
 
-    static boolean isResource(J.ClassDeclaration classDecl) {
+    static boolean isResource(Cursor classCursor) {
+        J.ClassDeclaration classDecl = classCursor.getValue();
         List<J.Annotation> annotations = classDecl.getLeadingAnnotations();
         J.Annotation controller = find(annotations, CONTROLLER_MATCHER);
         if (find(annotations, FEIGN_CLIENT_MATCHER) != null) {
@@ -212,12 +215,14 @@ public class WebToJaxRs extends Recipe {
         }
         boolean hasHandlers = false;
         boolean onlyRestHandlers = true;
+        AnnotationService annotationService = classCursor.firstEnclosingOrThrow(JavaSourceFile.class).service(AnnotationService.class);
+        Cursor bodyCursor = new Cursor(classCursor, classDecl.getBody());
         for (Statement statement : classDecl.getBody().getStatements()) {
             if (statement instanceof J.MethodDeclaration && findMapping(((J.MethodDeclaration) statement).getLeadingAnnotations()) != null) {
                 J.MethodDeclaration handler = (J.MethodDeclaration) statement;
                 JavaType returnType = handler.getReturnTypeExpression() == null ? null : handler.getReturnTypeExpression().getType();
                 hasHandlers = true;
-                onlyRestHandlers &= find(handler.getAllAnnotations(), RESPONSE_BODY_MATCHER) != null ||
+                onlyRestHandlers &= find(annotationService.getAllAnnotations(new Cursor(bodyCursor, handler)), RESPONSE_BODY_MATCHER) != null ||
                         TypeUtils.isAssignableTo("org.springframework.http.HttpEntity", returnType) ||
                         TypeUtils.isAssignableTo("jakarta.ws.rs.core.Response", returnType);
             }
