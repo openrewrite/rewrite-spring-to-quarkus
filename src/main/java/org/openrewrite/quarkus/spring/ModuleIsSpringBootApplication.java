@@ -29,6 +29,7 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JavaSourceFile;
 import org.openrewrite.java.tree.TypeUtils;
 import org.openrewrite.marker.SearchResult;
+import org.openrewrite.maven.MavenExecutionContextView;
 import org.openrewrite.maven.tree.MavenResolutionResult;
 import org.openrewrite.maven.tree.Plugin;
 import org.openrewrite.maven.tree.ResolvedDependency;
@@ -106,7 +107,7 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
                     return tree;
                 }
                 Set<String> required = acc.requiredCoordinates.computeIfAbsent(module, k -> new HashSet<>());
-                sourceFile.getMarkers().findFirst(MavenResolutionResult.class).ifPresent(mrr -> {
+                MavenExecutionContextView.view(ctx).getResolutionResult(sourceFile).ifPresent(mrr -> {
                     acc.modulesByCoordinates.put(mrr.getPom().getGroupId() + ":" + mrr.getPom().getArtifactId(), module);
                     for (Plugin plugin : mrr.getPom().getPlugins()) {
                         if ("org.springframework.boot".equals(plugin.getGroupId()) && "spring-boot-maven-plugin".equals(plugin.getArtifactId())) {
