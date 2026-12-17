@@ -15,7 +15,6 @@
  */
 package org.openrewrite.quarkus.spring;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.openrewrite.DocumentExample;
@@ -736,9 +735,6 @@ class SpringBootToQuarkusTest implements RewriteTest {
         );
     }
 
-    // The `io.quarkus` Gradle plugin 4.0.2.1 was published without a matching `io.quarkus.platform:quarkus-bom`, and the recipe
-    // resolves `4.x` for each separately. Re-enable once the BOM is released: https://github.com/quarkus-release/release/issues/349
-    @Disabled("Quarkus 4.0.2.1 is only partially released")
     @Test
     void migrateGradleBuild() {
         rewriteRun(
