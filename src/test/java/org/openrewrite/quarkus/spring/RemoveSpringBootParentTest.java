@@ -378,6 +378,51 @@ class RemoveSpringBootParentTest implements RewriteTest {
     }
 
     @Test
+    void keepCharactersEscapedInJavaVersionReferences() {
+        rewriteRun(
+          //language=xml
+          pomXml(
+            """
+              <project>
+                  <modelVersion>4.0.0</modelVersion>
+
+                  <parent>
+                      <groupId>org.springframework.boot</groupId>
+                      <artifactId>spring-boot-starter-parent</artifactId>
+                      <version>3.1.0</version>
+                      <relativePath/>
+                  </parent>
+
+                  <groupId>com.example</groupId>
+                  <artifactId>demo</artifactId>
+                  <version>0.0.1-SNAPSHOT</version>
+                  <properties>
+                      <java.version>21</java.version>
+                      <jdk.url>http://host/?jdk=${java.version}&amp;arch=x64&gt;</jdk.url>
+                  </properties>
+              </project>
+              """,
+            """
+              <project>
+                  <modelVersion>4.0.0</modelVersion>
+
+                  <groupId>com.example</groupId>
+                  <artifactId>demo</artifactId>
+                  <version>0.0.1-SNAPSHOT</version>
+                  <properties>
+                      <maven.compiler.parameters>true</maven.compiler.parameters>
+                      <maven.compiler.release>21</maven.compiler.release>
+                      <jdk.url>http://host/?jdk=${maven.compiler.release}&amp;arch=x64&gt;</jdk.url>
+                      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+                      <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+                  </properties>
+              </project>
+              """
+          )
+        );
+    }
+
+    @Test
     void keepJavaVersionWhenReleaseAlreadyDeclared() {
         rewriteRun(
           //language=xml
