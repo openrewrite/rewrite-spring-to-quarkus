@@ -25,6 +25,7 @@ import org.openrewrite.maven.MavenTagInsertionComparator;
 import org.openrewrite.maven.tree.MavenResolutionResult;
 import org.openrewrite.maven.tree.Parent;
 import org.openrewrite.xml.AddToTagVisitor;
+import org.openrewrite.xml.ChangeTagValue;
 import org.openrewrite.xml.TagNameComparator;
 import org.openrewrite.xml.search.FindTags;
 import org.openrewrite.xml.tree.Xml;
@@ -34,6 +35,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Value
@@ -99,7 +101,8 @@ public class RemoveSpringBootParent extends ScanningRecipe<Set<Path>> {
                         }
                         String value = t.getValue().orElse("");
                         return !keepsJavaVersion && value.contains("${java.version}") && !"maven.compiler.release".equals(t.getName()) ?
-                                t.withValue(value.replace("${java.version}", "${maven.compiler.release}")) : t;
+                                (Xml.Tag) new ChangeTagValue.RegexReplaceVisitor<ExecutionContext>(t, Pattern.quote("${java.version}"),
+                                        Matcher.quoteReplacement("${maven.compiler.release}")).visitNonNull(t, ctx) : t;
                     }
                 }.visitNonNull(d, ctx);
                 if (d.getRoot().getChild("parent").isPresent() || !isSpringBootParent(getResolutionResult().getPom().getRequested().getParent())) {
