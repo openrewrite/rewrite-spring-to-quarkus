@@ -727,8 +727,7 @@ class SpringBootToQuarkusTest implements RewriteTest {
                 """,
               spec -> spec.after(pom -> assertThat(pom)
                 .contains("<artifactId>quarkus-resteasy-jackson</artifactId>")
-                .containsPattern("<groupId>tools.jackson.core</groupId>\\s*<artifactId>jackson-databind</artifactId>\\s*</dependency>")
-                .doesNotContain("com.fasterxml.jackson")
+                .doesNotContain("com.fasterxml.jackson", "jackson-databind")
                 .actual())
             )
           )
