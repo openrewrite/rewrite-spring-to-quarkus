@@ -795,10 +795,10 @@ class SpringBootToQuarkusTest implements RewriteTest {
                         mavenCentral()
                     }
                     dependencies {
-                        implementation platform("io.quarkus.platform:quarkus-bom:%s")
-                        implementation "io.quarkus:quarkus-resteasy-jackson"
+                        implementation platform('io.quarkus.platform:quarkus-bom:%s')
+                        implementation 'io.quarkus:quarkus-resteasy-jackson'
 
-                        testImplementation "io.quarkus:quarkus-junit"
+                        testImplementation 'io.quarkus:quarkus-junit'
                     }
                     """.formatted(quarkusVersion, quarkusVersion);
               })
