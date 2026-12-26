@@ -30,111 +30,111 @@ class AddSpringCompatibilityExtensionsTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResource(
-          "/META-INF/rewrite/autoconfig.yml",
-          "org.openrewrite.quarkus.spring.AddSpringCompatibilityExtensions"
+                "/META-INF/rewrite/autoconfig.yml",
+                "org.openrewrite.quarkus.spring.AddSpringCompatibilityExtensions"
         ).parser(JavaParser.fromJavaVersion()
-          .classpathFromResources(new InMemoryExecutionContext(),
-            "spring-beans-6",
-            "spring-context-6",
-            "spring-web-6",
-            "spring-data-commons-3"));
+                .classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-beans-6",
+                        "spring-context-6",
+                        "spring-web-6",
+                        "spring-data-commons-3"));
     }
 
     @DocumentExample
     @Test
     void addSpringCompatibilityExtensionsForCommonAnnotations() {
         rewriteRun(
-          mavenProject("project",
-            srcMainJava(
-              //language=java
-              java(
-                """
-                  import org.springframework.stereotype.Service;
-                  import org.springframework.web.bind.annotation.RestController;
-                  import org.springframework.web.bind.annotation.GetMapping;
+                mavenProject("project",
+                        srcMainJava(
+                                //language=java
+                                java(
+                                        """
+                                                import org.springframework.stereotype.Service;
+                                                import org.springframework.web.bind.annotation.RestController;
+                                                import org.springframework.web.bind.annotation.GetMapping;
 
-                  @RestController
-                  class DemoController {
+                                                @RestController
+                                                class DemoController {
 
-                      @GetMapping("/hello")
-                      public String hello() {
-                          return "Hello World";
-                      }
-                  }
-                  """
-              ),
-              //language=java
-              java(
-                """
-                  import org.springframework.stereotype.Service;
-                  import org.springframework.beans.factory.annotation.Autowired;
-                  import org.springframework.data.repository.Repository;
+                                                    @GetMapping("/hello")
+                                                    public String hello() {
+                                                        return "Hello World";
+                                                    }
+                                                }
+                                                """
+                                ),
+                                //language=java
+                                java(
+                                        """
+                                                import org.springframework.stereotype.Service;
+                                                import org.springframework.beans.factory.annotation.Autowired;
+                                                import org.springframework.data.repository.Repository;
 
-                  @Service
-                  class DemoService {
+                                                @Service
+                                                class DemoService {
 
-                      @Autowired
-                      private Repository<?,?> repository;
+                                                    @Autowired
+                                                    private Repository<?,?> repository;
 
-                      public void doSomething() {
-                          // business logic
-                      }
-                  }
-                  """
-              )
-            ),
-            //language=xml
-            pomXml(
-              """
-                <project>
-                    <modelVersion>4.0.0</modelVersion>
-                    <groupId>com.example</groupId>
-                    <artifactId>demo</artifactId>
-                    <version>0.0.1-SNAPSHOT</version>
-                    <dependencyManagement>
-                        <dependencies>
-                            <dependency>
-                                <groupId>io.quarkus.platform</groupId>
-                                <artifactId>quarkus-bom</artifactId>
-                                <version>4.0.1</version>
-                                <type>pom</type>
-                                <scope>import</scope>
-                            </dependency>
-                        </dependencies>
-                    </dependencyManagement>
-                </project>
-                """,
-              """
-                <project>
-                    <modelVersion>4.0.0</modelVersion>
-                    <groupId>com.example</groupId>
-                    <artifactId>demo</artifactId>
-                    <version>0.0.1-SNAPSHOT</version>
-                    <dependencyManagement>
-                        <dependencies>
-                            <dependency>
-                                <groupId>io.quarkus.platform</groupId>
-                                <artifactId>quarkus-bom</artifactId>
-                                <version>4.0.1</version>
-                                <type>pom</type>
-                                <scope>import</scope>
-                            </dependency>
-                        </dependencies>
-                    </dependencyManagement>
-                    <dependencies>
-                        <dependency>
-                            <groupId>io.quarkus</groupId>
-                            <artifactId>quarkus-spring-di</artifactId>
-                        </dependency>
-                        <dependency>
-                            <groupId>io.quarkus</groupId>
-                            <artifactId>quarkus-spring-web</artifactId>
-                        </dependency>
-                    </dependencies>
-                </project>
-                """
-            )
-          )
+                                                    public void doSomething() {
+                                                        // business logic
+                                                    }
+                                                }
+                                                """
+                                )
+                        ),
+                        //language=xml
+                        pomXml(
+                                """
+                                        <project>
+                                            <modelVersion>4.0.0</modelVersion>
+                                            <groupId>com.example</groupId>
+                                            <artifactId>demo</artifactId>
+                                            <version>0.0.1-SNAPSHOT</version>
+                                            <dependencyManagement>
+                                                <dependencies>
+                                                    <dependency>
+                                                        <groupId>io.quarkus.platform</groupId>
+                                                        <artifactId>quarkus-bom</artifactId>
+                                                        <version>4.0.1</version>
+                                                        <type>pom</type>
+                                                        <scope>import</scope>
+                                                    </dependency>
+                                                </dependencies>
+                                            </dependencyManagement>
+                                        </project>
+                                        """,
+                                """
+                                        <project>
+                                            <modelVersion>4.0.0</modelVersion>
+                                            <groupId>com.example</groupId>
+                                            <artifactId>demo</artifactId>
+                                            <version>0.0.1-SNAPSHOT</version>
+                                            <dependencyManagement>
+                                                <dependencies>
+                                                    <dependency>
+                                                        <groupId>io.quarkus.platform</groupId>
+                                                        <artifactId>quarkus-bom</artifactId>
+                                                        <version>4.0.1</version>
+                                                        <type>pom</type>
+                                                        <scope>import</scope>
+                                                    </dependency>
+                                                </dependencies>
+                                            </dependencyManagement>
+                                            <dependencies>
+                                                <dependency>
+                                                    <groupId>io.quarkus</groupId>
+                                                    <artifactId>quarkus-spring-di</artifactId>
+                                                </dependency>
+                                                <dependency>
+                                                    <groupId>io.quarkus</groupId>
+                                                    <artifactId>quarkus-spring-web</artifactId>
+                                                </dependency>
+                                            </dependencies>
+                                        </project>
+                                        """
+                        )
+                )
         );
     }
 }

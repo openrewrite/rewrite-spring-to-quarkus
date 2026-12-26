@@ -31,164 +31,164 @@ class ConfigurationPropertiesToConfigMappingTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipe(new ConfigurationPropertiesToConfigMapping())
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "spring-boot-3"));
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "spring-boot-3"));
     }
 
     @DocumentExample
     @Test
     void convertClassToInterface() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.boot.context.properties.ConfigurationProperties;
+                //language=java
+                java(
+                        """
+                                import org.springframework.boot.context.properties.ConfigurationProperties;
 
-              @ConfigurationProperties(prefix = "app")
-              public class AppProperties {
-                  private String name;
-                  private int timeout;
+                                @ConfigurationProperties(prefix = "app")
+                                public class AppProperties {
+                                    private String name;
+                                    private int timeout;
 
-                  public String getName() {
-                      return name;
-                  }
+                                    public String getName() {
+                                        return name;
+                                    }
 
-                  public void setName(String name) {
-                      this.name = name;
-                  }
+                                    public void setName(String name) {
+                                        this.name = name;
+                                    }
 
-                  public int getTimeout() {
-                      return timeout;
-                  }
+                                    public int getTimeout() {
+                                        return timeout;
+                                    }
 
-                  public void setTimeout(int timeout) {
-                      this.timeout = timeout;
-                  }
-              }
-              """,
-            """
-              import io.smallrye.config.ConfigMapping;
+                                    public void setTimeout(int timeout) {
+                                        this.timeout = timeout;
+                                    }
+                                }
+                                """,
+                        """
+                                import io.smallrye.config.ConfigMapping;
 
-              @ConfigMapping(prefix = "app")
-              public interface AppProperties {
-                  String name();
+                                @ConfigMapping(prefix = "app")
+                                public interface AppProperties {
+                                    String name();
 
-                  int timeout();
-              }
-              """
-          )
+                                    int timeout();
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void convertConstructorBasedClass() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.boot.context.properties.ConfigurationProperties;
+                //language=java
+                java(
+                        """
+                                import org.springframework.boot.context.properties.ConfigurationProperties;
 
-              @ConfigurationProperties(prefix = "server")
-              public class ServerConfig {
-                  private final String host;
-                  private final int port;
+                                @ConfigurationProperties(prefix = "server")
+                                public class ServerConfig {
+                                    private final String host;
+                                    private final int port;
 
-                  public ServerConfig(String host, int port) {
-                      this.host = host;
-                      this.port = port;
-                  }
+                                    public ServerConfig(String host, int port) {
+                                        this.host = host;
+                                        this.port = port;
+                                    }
 
-                  public String getHost() {
-                      return host;
-                  }
+                                    public String getHost() {
+                                        return host;
+                                    }
 
-                  public int getPort() {
-                      return port;
-                  }
-              }
-              """,
-            """
-              import io.smallrye.config.ConfigMapping;
+                                    public int getPort() {
+                                        return port;
+                                    }
+                                }
+                                """,
+                        """
+                                import io.smallrye.config.ConfigMapping;
 
-              @ConfigMapping(prefix = "server")
-              public interface ServerConfig {
-                  String host();
+                                @ConfigMapping(prefix = "server")
+                                public interface ServerConfig {
+                                    String host();
 
-                  int port();
-              }
-              """
-          )
+                                    int port();
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void convertBooleanIsGetter() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.boot.context.properties.ConfigurationProperties;
+                //language=java
+                java(
+                        """
+                                import org.springframework.boot.context.properties.ConfigurationProperties;
 
-              @ConfigurationProperties(prefix = "feature")
-              public class FeatureFlags {
-                  private boolean enabled;
+                                @ConfigurationProperties(prefix = "feature")
+                                public class FeatureFlags {
+                                    private boolean enabled;
 
-                  public boolean isEnabled() {
-                      return enabled;
-                  }
+                                    public boolean isEnabled() {
+                                        return enabled;
+                                    }
 
-                  public void setEnabled(boolean enabled) {
-                      this.enabled = enabled;
-                  }
-              }
-              """,
-            """
-              import io.smallrye.config.ConfigMapping;
+                                    public void setEnabled(boolean enabled) {
+                                        this.enabled = enabled;
+                                    }
+                                }
+                                """,
+                        """
+                                import io.smallrye.config.ConfigMapping;
 
-              @ConfigMapping(prefix = "feature")
-              public interface FeatureFlags {
-                  boolean enabled();
-              }
-              """
-          )
+                                @ConfigMapping(prefix = "feature")
+                                public interface FeatureFlags {
+                                    boolean enabled();
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void removeIgnoreUnknownFieldsAttribute() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.boot.context.properties.ConfigurationProperties;
+                //language=java
+                java(
+                        """
+                                import org.springframework.boot.context.properties.ConfigurationProperties;
 
-              @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
-              public class ApplicationProperties {
-              }
-              """,
-            """
-              import io.smallrye.config.ConfigMapping;
+                                @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
+                                public class ApplicationProperties {
+                                }
+                                """,
+                        """
+                                import io.smallrye.config.ConfigMapping;
 
-              @ConfigMapping(prefix = "application")
-              public interface ApplicationProperties {
-              }
-              """
-          )
+                                @ConfigMapping(prefix = "application")
+                                public interface ApplicationProperties {
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void unchangedWithoutAnnotation() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              public class RegularConfig {
-                  private String name;
-                  public String getName() { return name; }
-                  public void setName(String name) { this.name = name; }
-              }
-              """
-          )
+                //language=java
+                java(
+                        """
+                                public class RegularConfig {
+                                    private String name;
+                                    public String getName() { return name; }
+                                    public void setName(String name) { this.name = name; }
+                                }
+                                """
+                )
         );
     }
 }

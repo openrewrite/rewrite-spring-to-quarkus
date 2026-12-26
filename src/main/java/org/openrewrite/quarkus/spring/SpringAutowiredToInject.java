@@ -41,7 +41,7 @@ public class SpringAutowiredToInject extends Recipe {
     private static final AnnotationMatcher AUTOWIRED_MATCHER = new AnnotationMatcher("@" + AUTOWIRED_FQN);
     private static final AnnotationMatcher OPTIONAL_AUTOWIRED_MATCHER = new AnnotationMatcher("@" + AUTOWIRED_FQN + "(required = false)");
     private static final List<AnnotationMatcher> INJECTING_METHOD_ANNOTATIONS = Stream.of(
-                    AUTOWIRED_FQN, INJECT_FQN, SpringBeanToCdiProduces.BEAN_FQN, SpringBeanToCdiProduces.PRODUCES_FQN)
+            AUTOWIRED_FQN, INJECT_FQN, SpringBeanToCdiProduces.BEAN_FQN, SpringBeanToCdiProduces.PRODUCES_FQN)
             .map(fqn -> new AnnotationMatcher("@" + fqn))
             .collect(toList());
 
@@ -62,10 +62,10 @@ public class SpringAutowiredToInject extends Recipe {
                         AnnotationService annotationService = service(AnnotationService.class);
                         Cursor method = getCursor().getParentTreeCursor();
                         if (annotationService.matches(getCursor(), AUTOWIRED_MATCHER) &&
-                            !annotationService.matches(getCursor(), OPTIONAL_AUTOWIRED_MATCHER) &&
-                            method.getValue() instanceof J.MethodDeclaration &&
-                            (((J.MethodDeclaration) method.getValue()).isConstructor() ||
-                             INJECTING_METHOD_ANNOTATIONS.stream().anyMatch(matcher -> annotationService.matches(method, matcher)))) {
+                                !annotationService.matches(getCursor(), OPTIONAL_AUTOWIRED_MATCHER) &&
+                                method.getValue() instanceof J.MethodDeclaration &&
+                                (((J.MethodDeclaration) method.getValue()).isConstructor() ||
+                                        INJECTING_METHOD_ANNOTATIONS.stream().anyMatch(matcher -> annotationService.matches(method, matcher)))) {
                             maybeRemoveImport(AUTOWIRED_FQN);
                             return (J.VariableDeclarations) new RemoveAnnotationVisitor(AUTOWIRED_MATCHER)
                                     .visitNonNull(multiVariable, ctx, getCursor().getParentOrThrow());
@@ -84,7 +84,7 @@ public class SpringAutowiredToInject extends Recipe {
                         }
                         Cursor annotated = getCursor().getParentTreeCursor();
                         if (annotated.getValue() instanceof J.VariableDeclarations &&
-                            annotated.getParentTreeCursor().getValue() instanceof J.MethodDeclaration) {
+                                annotated.getParentTreeCursor().getValue() instanceof J.MethodDeclaration) {
                             return SearchResult.found(a, "CDI does not inject method parameters; inject an `@Inject` field instead");
                         }
                         maybeRemoveImport(AUTOWIRED_FQN);

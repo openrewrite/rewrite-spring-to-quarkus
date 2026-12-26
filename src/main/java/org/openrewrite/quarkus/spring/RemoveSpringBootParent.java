@@ -48,9 +48,9 @@ public class RemoveSpringBootParent extends ScanningRecipe<Set<Path>> {
     String displayName = "Remove Spring Boot parent POM";
 
     String description = "Removes the Spring Boot 3.x or 4.x starter parent POM from Maven projects. " +
-                         "Renames `java.version`, which only that parent reads, to `maven.compiler.release` in the project, its profiles and its child modules. " +
-                         "Keeps the UTF-8 source encoding and the compiler `-parameters` flag the parent configured, " +
-                         "and its `@..@` resource filtering when application configuration files use such placeholders.";
+            "Renames `java.version`, which only that parent reads, to `maven.compiler.release` in the project, its profiles and its child modules. " +
+            "Keeps the UTF-8 source encoding and the compiler `-parameters` flag the parent configured, " +
+            "and its `@..@` resource filtering when application configuration files use such placeholders.";
 
     @Override
     public Set<Path> getInitialValue(ExecutionContext ctx) {
@@ -65,7 +65,7 @@ public class RemoveSpringBootParent extends ScanningRecipe<Set<Path>> {
                 if (tree instanceof SourceFile) {
                     SourceFile sourceFile = (SourceFile) tree;
                     if (PathUtils.matchesGlob(sourceFile.getSourcePath(), FILTERED_APPLICATION_CONFIG) &&
-                        RESOURCE_PLACEHOLDER.matcher(sourceFile.printAll()).find()) {
+                            RESOURCE_PLACEHOLDER.matcher(sourceFile.printAll()).find()) {
                         configsWithPlaceholders.add(sourceFile.getSourcePath());
                     }
                 }
@@ -128,32 +128,32 @@ public class RemoveSpringBootParent extends ScanningRecipe<Set<Path>> {
                 }
                 Path pomDir = d.getSourcePath().getParent();
                 if (configsWithPlaceholders.stream().anyMatch(config -> pomDir == null || config.startsWith(pomDir)) &&
-                    FindTags.find(d, "/project/build/resources").isEmpty() &&
-                    FindTags.find(d, "//plugin[artifactId='maven-resources-plugin']").isEmpty()) {
+                        FindTags.find(d, "/project/build/resources").isEmpty() &&
+                        FindTags.find(d, "//plugin[artifactId='maven-resources-plugin']").isEmpty()) {
                     d = (Xml.Document) new AddPlugin("org.apache.maven.plugins", "maven-resources-plugin", null,
                             "<configuration><delimiters><delimiter>@</delimiter></delimiters><useDefaultDelimiters>false</useDefaultDelimiters></configuration>",
                             null, null, null).getVisitor().visitNonNull(d, ctx);
                     Xml.Tag build = d.getRoot().getChild("build").orElseThrow(IllegalStateException::new);
                     d = (Xml.Document) new AddToTagVisitor<>(build, Xml.Tag.build(
                             "<resources>" +
-                            "<resource>" +
-                            "<directory>src/main/resources</directory>" +
-                            "<filtering>true</filtering>" +
-                            "<includes>" +
-                            "<include>**/application*.yml</include>" +
-                            "<include>**/application*.yaml</include>" +
-                            "<include>**/application*.properties</include>" +
-                            "</includes>" +
-                            "</resource>" +
-                            "<resource>" +
-                            "<directory>src/main/resources</directory>" +
-                            "<excludes>" +
-                            "<exclude>**/application*.yml</exclude>" +
-                            "<exclude>**/application*.yaml</exclude>" +
-                            "<exclude>**/application*.properties</exclude>" +
-                            "</excludes>" +
-                            "</resource>" +
-                            "</resources>"), (existing, added) -> 1).visitNonNull(d, ctx);
+                                    "<resource>" +
+                                    "<directory>src/main/resources</directory>" +
+                                    "<filtering>true</filtering>" +
+                                    "<includes>" +
+                                    "<include>**/application*.yml</include>" +
+                                    "<include>**/application*.yaml</include>" +
+                                    "<include>**/application*.properties</include>" +
+                                    "</includes>" +
+                                    "</resource>" +
+                                    "<resource>" +
+                                    "<directory>src/main/resources</directory>" +
+                                    "<excludes>" +
+                                    "<exclude>**/application*.yml</exclude>" +
+                                    "<exclude>**/application*.yaml</exclude>" +
+                                    "<exclude>**/application*.properties</exclude>" +
+                                    "</excludes>" +
+                                    "</resource>" +
+                                    "</resources>"), (existing, added) -> 1).visitNonNull(d, ctx);
                 }
                 return d;
             }
@@ -168,9 +168,9 @@ public class RemoveSpringBootParent extends ScanningRecipe<Set<Path>> {
 
             private boolean isSpringBootParent(@Nullable Parent parent) {
                 return parent != null &&
-                       "org.springframework.boot".equals(parent.getGroupId()) &&
-                       "spring-boot-starter-parent".equals(parent.getArtifactId()) &&
-                       (parent.getVersion().startsWith("3.") || parent.getVersion().startsWith("4."));
+                        "org.springframework.boot".equals(parent.getGroupId()) &&
+                        "spring-boot-starter-parent".equals(parent.getArtifactId()) &&
+                        (parent.getVersion().startsWith("3.") || parent.getVersion().startsWith("4."));
             }
         };
     }

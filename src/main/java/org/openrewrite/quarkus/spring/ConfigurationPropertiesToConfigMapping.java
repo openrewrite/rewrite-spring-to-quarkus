@@ -118,12 +118,12 @@ public class ConfigurationPropertiesToConfigMapping extends Recipe {
                                 return null;
                             }
                             if (methodName.startsWith("get") && methodName.length() > 3 &&
-                                method.getParameters().stream().allMatch(p -> p instanceof J.Empty)) {
+                                    method.getParameters().stream().allMatch(p -> p instanceof J.Empty)) {
                                 String propertyName = Character.toLowerCase(methodName.charAt(3)) + methodName.substring(4);
                                 return convertGetterToInterfaceMethod(method, propertyName);
                             }
                             if (methodName.startsWith("is") && methodName.length() > 2 &&
-                                method.getParameters().stream().allMatch(p -> p instanceof J.Empty)) {
+                                    method.getParameters().stream().allMatch(p -> p instanceof J.Empty)) {
                                 String propertyName = Character.toLowerCase(methodName.charAt(2)) + methodName.substring(3);
                                 return convertGetterToInterfaceMethod(method, propertyName);
                             }

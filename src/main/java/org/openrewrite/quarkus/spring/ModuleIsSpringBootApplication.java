@@ -142,8 +142,8 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
                     }
                 });
                 if (sourceFile instanceof JavaSourceFile &&
-                    sourceFile.getMarkers().findFirst(JavaSourceSet.class).filter(sourceSet -> "main".equals(sourceSet.getName())).isPresent() &&
-                    declaresApplication((JavaSourceFile) sourceFile)) {
+                        sourceFile.getMarkers().findFirst(JavaSourceSet.class).filter(sourceSet -> "main".equals(sourceSet.getName())).isPresent() &&
+                        declaresApplication((JavaSourceFile) sourceFile)) {
                     acc.withMainClass.add(module);
                 }
                 return tree;
@@ -158,8 +158,8 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
             @Override
             public @Nullable Tree visit(@Nullable Tree tree, ExecutionContext ctx) {
                 if (tree instanceof SourceFile &&
-                    !isNestedResource(((SourceFile) tree).getSourcePath()) &&
-                    tree.getMarkers().findFirst(JavaProject.class).filter(modules::contains).isPresent()) {
+                        !isNestedResource(((SourceFile) tree).getSourcePath()) &&
+                        tree.getMarkers().findFirst(JavaProject.class).filter(modules::contains).isPresent()) {
                     return SearchResult.found(tree, "Spring Boot application module");
                 }
                 return tree;
@@ -170,8 +170,8 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
     // A version selector such as `[3.0,5.0)` would reject the snapshots and milestones that Spring's own samples build against
     private static boolean isSpringBoot3Or4(ResolvedDependency dependency) {
         return "org.springframework.boot".equals(dependency.getGroupId()) &&
-               "spring-boot".equals(dependency.getArtifactId()) &&
-               (dependency.getVersion().startsWith("3.") || dependency.getVersion().startsWith("4."));
+                "spring-boot".equals(dependency.getArtifactId()) &&
+                (dependency.getVersion().startsWith("3.") || dependency.getVersion().startsWith("4."));
     }
 
     // The outermost resources directory decides, so the configuration of a project nested inside resources is excluded too
@@ -182,7 +182,7 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
                 String fileName = relative.getFileName().toString();
                 boolean configuration = fileName.endsWith(".properties") || fileName.endsWith(".yml") || fileName.endsWith(".yaml");
                 boolean topLevel = relative.getNameCount() == 1 ||
-                                   relative.getNameCount() == 2 && "config".equals(relative.getName(0).toString());
+                        relative.getNameCount() == 2 && "config".equals(relative.getName(0).toString());
                 return !(configuration && topLevel);
             }
         }
@@ -197,7 +197,7 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
             public J.ClassDeclaration visitClassDeclaration(J.ClassDeclaration classDecl, Integer p) {
                 for (J.Annotation annotation : classDecl.getLeadingAnnotations()) {
                     if (TypeUtils.isOfClassType(annotation.getType(), SPRING_BOOT_APPLICATION) ||
-                        TypeUtils.isOfClassType(annotation.getType(), SPRING_BOOT_CONFIGURATION)) {
+                            TypeUtils.isOfClassType(annotation.getType(), SPRING_BOOT_CONFIGURATION)) {
                         annotated.set(true);
                     }
                 }

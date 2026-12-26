@@ -86,7 +86,7 @@ public class SpringBootApplicationToQuarkusMain extends Recipe {
                     J.Annotation quarkusMain = replaceWith(springBootApplication, QUARKUS_MAIN);
                     String dropped = springBootApplication.getArguments() == null ? "" : springBootApplication.getArguments().stream()
                             .filter(arg -> !(arg instanceof J.Empty) &&
-                                           !(arg instanceof J.Assignment && "proxyBeanMethods".equals(((J.Assignment) arg).getVariable().printTrimmed(getCursor()))))
+                                    !(arg instanceof J.Assignment && "proxyBeanMethods".equals(((J.Assignment) arg).getVariable().printTrimmed(getCursor()))))
                             .map(arg -> "`" + arg.printTrimmed(getCursor()) + "`")
                             .collect(joining(", "));
                     replacement.add(dropped.isEmpty() ? quarkusMain : SearchResult.found(quarkusMain, "`@QuarkusMain` has no equivalent for " + dropped));
@@ -105,8 +105,8 @@ public class SpringBootApplicationToQuarkusMain extends Recipe {
                         return true;
                     }
                     if (statement instanceof J.ClassDeclaration &&
-                        ((J.ClassDeclaration) statement).getModifiers().stream().anyMatch(m -> "companion".equals(m.getKeyword())) &&
-                        declaresMain((J.ClassDeclaration) statement)) {
+                            ((J.ClassDeclaration) statement).getModifiers().stream().anyMatch(m -> "companion".equals(m.getKeyword())) &&
+                            declaresMain((J.ClassDeclaration) statement)) {
                         return true;
                     }
                 }

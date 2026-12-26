@@ -29,47 +29,47 @@ class MigrateSpringActuatorTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("org.openrewrite.quarkus.spring.MigrateSpringActuator")
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "micrometer-core-1",
-            "micrometer-registry-prometheus-1",
-            "simpleclient-0"));
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "micrometer-core-1",
+                        "micrometer-registry-prometheus-1",
+                        "simpleclient-0"));
     }
 
     @DocumentExample
     @Test
     void movePrometheusMeterRegistryToPrometheusClient1Package() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import io.micrometer.prometheus.PrometheusMeterRegistry;
-              import io.prometheus.client.CollectorRegistry;
+                //language=java
+                java(
+                        """
+                                import io.micrometer.prometheus.PrometheusMeterRegistry;
+                                import io.prometheus.client.CollectorRegistry;
 
-              class Metrics {
-                  String scrape(PrometheusMeterRegistry registry) {
-                      return registry.scrape();
-                  }
+                                class Metrics {
+                                    String scrape(PrometheusMeterRegistry registry) {
+                                        return registry.scrape();
+                                    }
 
-                  CollectorRegistry prometheusRegistry(PrometheusMeterRegistry registry) {
-                      return registry.getPrometheusRegistry();
-                  }
-              }
-              """,
-            """
-              import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
-              import io.prometheus.metrics.model.registry.PrometheusRegistry;
+                                    CollectorRegistry prometheusRegistry(PrometheusMeterRegistry registry) {
+                                        return registry.getPrometheusRegistry();
+                                    }
+                                }
+                                """,
+                        """
+                                import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
+                                import io.prometheus.metrics.model.registry.PrometheusRegistry;
 
-              class Metrics {
-                  String scrape(PrometheusMeterRegistry registry) {
-                      return registry.scrape();
-                  }
+                                class Metrics {
+                                    String scrape(PrometheusMeterRegistry registry) {
+                                        return registry.scrape();
+                                    }
 
-                  PrometheusRegistry prometheusRegistry(PrometheusMeterRegistry registry) {
-                      return registry.getPrometheusRegistry();
-                  }
-              }
-              """
-          )
+                                    PrometheusRegistry prometheusRegistry(PrometheusMeterRegistry registry) {
+                                        return registry.getPrometheusRegistry();
+                                    }
+                                }
+                                """
+                )
         );
     }
 }

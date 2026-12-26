@@ -69,7 +69,7 @@ public class SpringConfigurationToCdi extends Recipe {
                                 J.MethodDeclaration constructor = (J.MethodDeclaration) statement;
                                 hasConstructor = true;
                                 hasNoArgConstructor |= constructor.getParameters().stream().allMatch(J.Empty.class::isInstance) &&
-                                                       !constructor.hasModifier(J.Modifier.Type.Private);
+                                        !constructor.hasModifier(J.Modifier.Type.Private);
                             }
                         }
                         String scope = cd.hasModifier(J.Modifier.Type.Final) || hasConstructor && !hasNoArgConstructor ?
