@@ -34,53 +34,53 @@ class CustomizeQuarkusVersionTest implements RewriteTest {
     @Test
     void updateQuarkusBomVersion() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <modelVersion>4.0.0</modelVersion>
-                  <groupId>com.example</groupId>
-                  <artifactId>demo</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.quarkus.platform</groupId>
-                              <artifactId>quarkus-bom</artifactId>
-                              <version>2.16.12.Final</version>
-                              <type>pom</type>
-                              <scope>import</scope>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """,
-            spec -> spec.after(actual -> assertThat(actual)
-              .containsPattern("<artifactId>quarkus-bom</artifactId>\\s*<version>4(\\.\\d+)+</version>")
-              .actual())
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <modelVersion>4.0.0</modelVersion>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>demo</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.quarkus.platform</groupId>
+                                                <artifactId>quarkus-bom</artifactId>
+                                                <version>2.16.12.Final</version>
+                                                <type>pom</type>
+                                                <scope>import</scope>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """,
+                        spec -> spec.after(actual -> assertThat(actual)
+                                .containsPattern("<artifactId>quarkus-bom</artifactId>\\s*<version>4(\\.\\d+)+</version>")
+                                .actual())
+                )
         );
     }
 
     @Test
     void doNotChangeNonQuarkusPom() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <modelVersion>4.0.0</modelVersion>
-                  <groupId>com.example</groupId>
-                  <artifactId>demo</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>org.apache.commons</groupId>
-                          <artifactId>commons-lang3</artifactId>
-                          <version>3.12.0</version>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <modelVersion>4.0.0</modelVersion>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>demo</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>org.apache.commons</groupId>
+                                            <artifactId>commons-lang3</artifactId>
+                                            <version>3.12.0</version>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 }

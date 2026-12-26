@@ -74,8 +74,8 @@ public class WebToJaxRs extends Recipe {
                         J.Annotation requestMapping = find(annotations, REQUEST_MAPPING_MATCHER);
                         boolean resource = isResource(getCursor());
                         if (!resource && controller != null && find(annotations, FEIGN_CLIENT_MATCHER) == null &&
-                            classDecl.getBody().getStatements().stream().anyMatch(s -> s instanceof J.MethodDeclaration &&
-                                    findMapping(((J.MethodDeclaration) s).getLeadingAnnotations()) != null)) {
+                                classDecl.getBody().getStatements().stream().anyMatch(s -> s instanceof J.MethodDeclaration &&
+                                        findMapping(((J.MethodDeclaration) s).getLeadingAnnotations()) != null)) {
                             return classDecl.withLeadingAnnotations(ListUtils.map(annotations, a -> a == controller ?
                                     SearchResult.mergingFound(a, "Spring MVC view controller; migrate to Qute templates manually") : a));
                         }
@@ -104,7 +104,7 @@ public class WebToJaxRs extends Recipe {
                                 return path;
                             }
                             return REST_CONTROLLER_MATCHER.matches(a) || CONTROLLER_MATCHER.matches(a) ||
-                                   RESPONSE_BODY_MATCHER.matches(a) || REQUEST_MAPPING_MATCHER.matches(a) ? null : a;
+                                    RESPONSE_BODY_MATCHER.matches(a) || REQUEST_MAPPING_MATCHER.matches(a) ? null : a;
                         });
                         maybeRemoveImport(SPRING_WEB + "RestController");
                         maybeRemoveImport("org.springframework.stereotype.Controller");
@@ -163,7 +163,7 @@ public class WebToJaxRs extends Recipe {
                         String springName = TypeUtils.asFullyQualified(binding.getType()).getClassName();
                         String jaxRsName = "PathVariable".equals(springName) ? "PathParam" :
                                 "RequestParam".equals(springName) ? "QueryParam" :
-                                "RequestHeader".equals(springName) ? "HeaderParam" : "CookieParam";
+                                        "RequestHeader".equals(springName) ? "HeaderParam" : "CookieParam";
                         Expression name = attribute(binding, "value", "name");
                         Expression defaultValue = attribute(binding, "defaultValue");
                         List<J.Annotation> jaxRsAnnotations = new ArrayList<>();
@@ -176,11 +176,11 @@ public class WebToJaxRs extends Recipe {
 
                         J.Primitive primitive = p.getTypeExpression() instanceof J.Primitive ? (J.Primitive) p.getTypeExpression() : null;
                         if (defaultValue == null && primitive != null && primitive.getType() != JavaType.Primitive.Boolean &&
-                            J.Literal.isLiteralValue(attribute(binding, "required"), false)) {
+                                J.Literal.isLiteralValue(attribute(binding, "required"), false)) {
                             String keyword = primitive.getType().getKeyword();
                             String boxedName = primitive.getType() == JavaType.Primitive.Int ? "Integer" :
                                     primitive.getType() == JavaType.Primitive.Char ? "Character" :
-                                    Character.toUpperCase(keyword.charAt(0)) + keyword.substring(1);
+                                            Character.toUpperCase(keyword.charAt(0)) + keyword.substring(1);
                             JavaType.FullyQualified boxed = JavaType.ShallowClass.build("java.lang." + boxedName);
                             p = p.withTypeExpression(new J.Identifier(randomId(), primitive.getPrefix(), Markers.EMPTY, emptyList(), boxedName, boxed, null))
                                     .withVariables(ListUtils.map(p.getVariables(), v -> v.withType(boxed).withName(v.getName().withType(boxed))));
@@ -238,7 +238,7 @@ public class WebToJaxRs extends Recipe {
             String httpMethod = httpMethod(mapping);
             problem = methods == 0 ? "Spring maps every HTTP method here; add the JAX-RS HTTP method annotation manually" :
                     methods > 1 ? "JAX-RS needs a separate resource method per HTTP method" :
-                    !JAX_RS_HTTP_METHODS.contains(httpMethod) ? "JAX-RS has no `" + httpMethod + "` HTTP method annotation" : null;
+                            !JAX_RS_HTTP_METHODS.contains(httpMethod) ? "JAX-RS has no `" + httpMethod + "` HTTP method annotation" : null;
         }
         if (elements(attribute(mapping, "value", "path")).size() > 1) {
             problem = "JAX-RS `@Path` supports a single path";
@@ -254,8 +254,8 @@ public class WebToJaxRs extends Recipe {
                 if (TypeUtils.isAssignableTo("org.springframework.web.multipart.MultipartFile", elementType)) {
                     problem = "Migrate `MultipartFile` to `@RestForm FileUpload` manually";
                 } else if (binding != null && attribute(binding, "value", "name") == null &&
-                           (TypeUtils.isAssignableTo("java.util.Map", param.getType()) ||
-                            TypeUtils.isOfClassType(param.getType(), "org.springframework.http.HttpHeaders"))) {
+                        (TypeUtils.isAssignableTo("java.util.Map", param.getType()) ||
+                                TypeUtils.isOfClassType(param.getType(), "org.springframework.http.HttpHeaders"))) {
                     problem = "Binds all values; migrate to `@Context HttpHeaders` or `@Context UriInfo` manually";
                 }
             }
@@ -296,7 +296,7 @@ public class WebToJaxRs extends Recipe {
         for (J.Annotation annotation : annotations) {
             JavaType.FullyQualified type = TypeUtils.asFullyQualified(annotation.getType());
             if (type != null && type.getFullyQualifiedName().startsWith(SPRING_WEB) &&
-                Arrays.asList("PathVariable", "RequestParam", "RequestHeader", "CookieValue").contains(type.getClassName())) {
+                    Arrays.asList("PathVariable", "RequestParam", "RequestHeader", "CookieValue").contains(type.getClassName())) {
                 return annotation;
             }
         }
@@ -309,7 +309,7 @@ public class WebToJaxRs extends Recipe {
             if (argument instanceof J.Assignment) {
                 J.Assignment assignment = (J.Assignment) argument;
                 if (assignment.getVariable() instanceof J.Identifier &&
-                    attributeNames.contains(((J.Identifier) assignment.getVariable()).getSimpleName())) {
+                        attributeNames.contains(((J.Identifier) assignment.getVariable()).getSimpleName())) {
                     return assignment.getAssignment();
                 }
             } else if (!(argument instanceof J.Empty) && attributeNames.contains("value")) {

@@ -35,38 +35,38 @@ class ConfigureNativeBuildTest implements RewriteTest {
     @Test
     void addNativeProfile() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <modelVersion>4.0.0</modelVersion>
-                  <groupId>com.example</groupId>
-                  <artifactId>demo</artifactId>
-                  <version>1.0.0</version>
-              </project>
-              """,
-            """
-              <project>
-                  <modelVersion>4.0.0</modelVersion>
-                  <groupId>com.example</groupId>
-                  <artifactId>demo</artifactId>
-                  <version>1.0.0</version>
-                  <profiles>
-                      <profile>
-                          <id>native</id>
-                          <activation>
-                              <property>
-                                  <name>native</name>
-                              </property>
-                          </activation>
-                          <properties>
-                              <quarkus.native.enabled>true</quarkus.native.enabled>
-                              <quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
-                          </properties>
-                      </profile>
-                  </profiles>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <modelVersion>4.0.0</modelVersion>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>demo</artifactId>
+                                    <version>1.0.0</version>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <modelVersion>4.0.0</modelVersion>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>demo</artifactId>
+                                    <version>1.0.0</version>
+                                    <profiles>
+                                        <profile>
+                                            <id>native</id>
+                                            <activation>
+                                                <property>
+                                                    <name>native</name>
+                                                </property>
+                                            </activation>
+                                            <properties>
+                                                <quarkus.native.enabled>true</quarkus.native.enabled>
+                                                <quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
+                                            </properties>
+                                        </profile>
+                                    </profiles>
+                                </project>
+                                """
+                )
         );
     }
 }

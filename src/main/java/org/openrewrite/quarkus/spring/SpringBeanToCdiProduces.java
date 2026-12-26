@@ -96,8 +96,8 @@ public class SpringBeanToCdiProduces extends Recipe {
                         Expression scopeName = scope == null ? null : attribute(scope, "value", "scopeName");
                         String springScope = scopeName instanceof J.Literal ? String.valueOf(((J.Literal) scopeName).getValue()) :
                                 scopeName instanceof J.FieldAccess ? ((J.FieldAccess) scopeName).getSimpleName().replaceFirst("^SCOPE_", "").toLowerCase() :
-                                scopeName instanceof J.Identifier ? ((J.Identifier) scopeName).getSimpleName().replaceFirst("^SCOPE_", "").toLowerCase() :
-                                "";
+                                        scopeName instanceof J.Identifier ? ((J.Identifier) scopeName).getSimpleName().replaceFirst("^SCOPE_", "").toLowerCase() :
+                                                "";
                         String cdiScope = CDI_SCOPES.get(springScope);
                         if (cdiScope == null) {
                             return m.withLeadingAnnotations(ListUtils.map(annotations, a -> a == scope ?
@@ -145,14 +145,14 @@ public class SpringBeanToCdiProduces extends Recipe {
         JavaType.FullyQualified returnType = method.getReturnTypeExpression() == null ? null :
                 TypeUtils.asFullyQualified(method.getReturnTypeExpression().getType());
         return returnType != null && returnType.getFullyQualifiedName().startsWith("org.springframework.security.") &&
-               find(method.getLeadingAnnotations(), BEAN_MATCHER) != null;
+                find(method.getLeadingAnnotations(), BEAN_MATCHER) != null;
     }
 
     static @Nullable String unconvertibleConfigurationReason(J.ClassDeclaration classDecl) {
         for (J.Annotation annotation : classDecl.getLeadingAnnotations()) {
             JavaType.FullyQualified type = TypeUtils.asFullyQualified(annotation.getType());
             if (type != null && ("org.springframework.context.annotation.Conditional".equals(type.getFullyQualifiedName()) ||
-                                 type.getFullyQualifiedName().startsWith("org.springframework.boot.") && type.getClassName().startsWith("ConditionalOn"))) {
+                    type.getFullyQualifiedName().startsWith("org.springframework.boot.") && type.getClassName().startsWith("ConditionalOn"))) {
                 return CONDITIONAL_CONFIGURATION;
             }
         }
@@ -186,7 +186,7 @@ public class SpringBeanToCdiProduces extends Recipe {
             if (argument instanceof J.Assignment) {
                 J.Assignment assignment = (J.Assignment) argument;
                 if (assignment.getVariable() instanceof J.Identifier &&
-                    attributeNames.contains(((J.Identifier) assignment.getVariable()).getSimpleName())) {
+                        attributeNames.contains(((J.Identifier) assignment.getVariable()).getSimpleName())) {
                     return assignment.getAssignment();
                 }
             } else if (!(argument instanceof J.Empty) && attributeNames.contains("value")) {

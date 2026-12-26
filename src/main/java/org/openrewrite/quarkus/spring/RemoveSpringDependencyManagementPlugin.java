@@ -33,8 +33,8 @@ public class RemoveSpringDependencyManagementPlugin extends Recipe {
     String displayName = "Remove the Spring dependency management Gradle plugin";
 
     String description = "Removes the `io.spring.dependency-management` plugin from Gradle builds that don't configure " +
-                         "a `dependencyManagement` block. Without the Spring Boot plugin it no longer imports the Spring Boot " +
-                         "BOM, so it has nothing left to manage.";
+            "a `dependencyManagement` block. Without the Spring Boot plugin it no longer imports the Spring Boot " +
+            "BOM, so it has nothing left to manage.";
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {

@@ -29,67 +29,67 @@ class MigrateConfigurationPropertiesTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("org.openrewrite.quarkus.spring.MigrateConfigurationProperties")
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "spring-boot-3"));
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "spring-boot-3"));
     }
 
     @DocumentExample
     @Test
     void convertConfigurationPropertiesToConfigMapping() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.boot.context.properties.ConfigurationProperties;
+                //language=java
+                java(
+                        """
+                                import org.springframework.boot.context.properties.ConfigurationProperties;
 
-              @ConfigurationProperties(prefix = "app")
-              public class AppProperties {
-                  private String name;
-                  private int timeout;
+                                @ConfigurationProperties(prefix = "app")
+                                public class AppProperties {
+                                    private String name;
+                                    private int timeout;
 
-                  public String getName() {
-                      return name;
-                  }
+                                    public String getName() {
+                                        return name;
+                                    }
 
-                  public void setName(String name) {
-                      this.name = name;
-                  }
+                                    public void setName(String name) {
+                                        this.name = name;
+                                    }
 
-                  public int getTimeout() {
-                      return timeout;
-                  }
+                                    public int getTimeout() {
+                                        return timeout;
+                                    }
 
-                  public void setTimeout(int timeout) {
-                      this.timeout = timeout;
-                  }
-              }
-              """,
-            """
-              import io.smallrye.config.ConfigMapping;
+                                    public void setTimeout(int timeout) {
+                                        this.timeout = timeout;
+                                    }
+                                }
+                                """,
+                        """
+                                import io.smallrye.config.ConfigMapping;
 
-              @ConfigMapping(prefix = "app")
-              public interface AppProperties {
-                  String name();
+                                @ConfigMapping(prefix = "app")
+                                public interface AppProperties {
+                                    String name();
 
-                  int timeout();
-              }
-              """
-          )
+                                    int timeout();
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void doNotChangeNonConfigurationPropertiesClass() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              public class RegularConfig {
-                  private String name;
-                  public String getName() { return name; }
-                  public void setName(String name) { this.name = name; }
-              }
-              """
-          )
+                //language=java
+                java(
+                        """
+                                public class RegularConfig {
+                                    private String name;
+                                    public String getName() { return name; }
+                                    public void setName(String name) { this.name = name; }
+                                }
+                                """
+                )
         );
     }
 }

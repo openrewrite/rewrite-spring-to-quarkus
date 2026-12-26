@@ -34,64 +34,64 @@ class RemoveSpringDependencyManagementPluginTest implements RewriteTest {
     @Test
     void removePlugin() {
         rewriteRun(
-          //language=groovy
-          buildGradle(
-            """
-              plugins {
-                  id 'java'
-                  id 'io.quarkus' version '4.0.1'
-                  id 'io.spring.dependency-management' version '1.1.7'
-              }
-              """,
-            """
-              plugins {
-                  id 'java'
-                  id 'io.quarkus' version '4.0.1'
-              }
-              """
-          )
+                //language=groovy
+                buildGradle(
+                        """
+                                plugins {
+                                    id 'java'
+                                    id 'io.quarkus' version '4.0.1'
+                                    id 'io.spring.dependency-management' version '1.1.7'
+                                }
+                                """,
+                        """
+                                plugins {
+                                    id 'java'
+                                    id 'io.quarkus' version '4.0.1'
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void removePluginFromKotlinDsl() {
         rewriteRun(
-          //language=kotlin
-          buildGradleKts(
-            """
-              plugins {
-                  java
-                  id("io.quarkus") version "4.0.1"
-                  id("io.spring.dependency-management") version "1.1.7"
-              }
-              """,
-            """
-              plugins {
-                  java
-                  id("io.quarkus") version "4.0.1"
-              }
-              """
-          )
+                //language=kotlin
+                buildGradleKts(
+                        """
+                                plugins {
+                                    java
+                                    id("io.quarkus") version "4.0.1"
+                                    id("io.spring.dependency-management") version "1.1.7"
+                                }
+                                """,
+                        """
+                                plugins {
+                                    java
+                                    id("io.quarkus") version "4.0.1"
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void keepPluginWithDependencyManagementBlock() {
         rewriteRun(
-          //language=groovy
-          buildGradle(
-            """
-              plugins {
-                  id 'java'
-                  id 'io.spring.dependency-management' version '1.1.7'
-              }
-              dependencyManagement {
-                  imports {
-                      mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2025.0.0'
-                  }
-              }
-              """
-          )
+                //language=groovy
+                buildGradle(
+                        """
+                                plugins {
+                                    id 'java'
+                                    id 'io.spring.dependency-management' version '1.1.7'
+                                }
+                                dependencyManagement {
+                                    imports {
+                                        mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2025.0.0'
+                                    }
+                                }
+                                """
+                )
         );
     }
 }

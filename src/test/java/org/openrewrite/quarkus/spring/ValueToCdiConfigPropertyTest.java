@@ -29,81 +29,81 @@ class ValueToCdiConfigPropertyTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipe(new ValueToCdiConfigProperty())
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "spring-beans-6"));
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "spring-beans-6"));
     }
 
     @DocumentExample
     @Test
     void migrateValueToConfigProperty() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.beans.factory.annotation.Value;
+                //language=java
+                java(
+                        """
+                                import org.springframework.beans.factory.annotation.Value;
 
-              class ConfigService {
-                  @Value("${app.name}")
-                  private String appName;
+                                class ConfigService {
+                                    @Value("${app.name}")
+                                    private String appName;
 
-                  @Value("${app.timeout:30}")
-                  private int timeout;
-              }
-              """,
-            """
-              import org.eclipse.microprofile.config.inject.ConfigProperty;
+                                    @Value("${app.timeout:30}")
+                                    private int timeout;
+                                }
+                                """,
+                        """
+                                import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-              class ConfigService {
-                  @ConfigProperty(name = "app.name")
-                  private String appName;
+                                class ConfigService {
+                                    @ConfigProperty(name = "app.name")
+                                    private String appName;
 
-                  @ConfigProperty(name = "app.timeout", defaultValue = "30")
-                  private int timeout;
-              }
-              """
-          )
+                                    @ConfigProperty(name = "app.timeout", defaultValue = "30")
+                                    private int timeout;
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void migrateConstructorInjection() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.beans.factory.annotation.Value;
+                //language=java
+                java(
+                        """
+                                import org.springframework.beans.factory.annotation.Value;
 
-              class OrderService {
-                  private final UserRepository userRepository;
-                  private final String serviceName;
+                                class OrderService {
+                                    private final UserRepository userRepository;
+                                    private final String serviceName;
 
-                  OrderService(UserRepository userRepository, @Value("${service.name}") String serviceName) {
-                      this.userRepository = userRepository;
-                      this.serviceName = serviceName;
-                  }
-              }
+                                    OrderService(UserRepository userRepository, @Value("${service.name}") String serviceName) {
+                                        this.userRepository = userRepository;
+                                        this.serviceName = serviceName;
+                                    }
+                                }
 
-              class UserRepository {
-                  void save() {}
-              }
-              """,
-            """
-              import org.eclipse.microprofile.config.inject.ConfigProperty;
+                                class UserRepository {
+                                    void save() {}
+                                }
+                                """,
+                        """
+                                import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-              class OrderService {
-                  private final UserRepository userRepository;
-                  private final String serviceName;
+                                class OrderService {
+                                    private final UserRepository userRepository;
+                                    private final String serviceName;
 
-                  OrderService(UserRepository userRepository, @ConfigProperty(name = "service.name") String serviceName) {
-                      this.userRepository = userRepository;
-                      this.serviceName = serviceName;
-                  }
-              }
+                                    OrderService(UserRepository userRepository, @ConfigProperty(name = "service.name") String serviceName) {
+                                        this.userRepository = userRepository;
+                                        this.serviceName = serviceName;
+                                    }
+                                }
 
-              class UserRepository {
-                  void save() {}
-              }
-              """
-          )
+                                class UserRepository {
+                                    void save() {}
+                                }
+                                """
+                )
         );
     }
 }

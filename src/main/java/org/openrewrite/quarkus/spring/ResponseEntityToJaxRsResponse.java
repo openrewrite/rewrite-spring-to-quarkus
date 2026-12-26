@@ -57,27 +57,27 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
 
     static {
         for (String entry : ("CONTINUE=100 SWITCHING_PROTOCOLS=101 PROCESSING=102 EARLY_HINTS=103 CHECKPOINT=103 " +
-                             "OK CREATED ACCEPTED NON_AUTHORITATIVE_INFORMATION=203 NO_CONTENT RESET_CONTENT PARTIAL_CONTENT " +
-                             "MULTI_STATUS=207 ALREADY_REPORTED=208 IM_USED=226 MULTIPLE_CHOICES MOVED_PERMANENTLY FOUND " +
-                             "MOVED_TEMPORARILY=FOUND SEE_OTHER NOT_MODIFIED USE_PROXY TEMPORARY_REDIRECT PERMANENT_REDIRECT " +
-                             "BAD_REQUEST UNAUTHORIZED PAYMENT_REQUIRED FORBIDDEN NOT_FOUND METHOD_NOT_ALLOWED NOT_ACCEPTABLE " +
-                             "PROXY_AUTHENTICATION_REQUIRED REQUEST_TIMEOUT CONFLICT GONE LENGTH_REQUIRED PRECONDITION_FAILED " +
-                             "CONTENT_TOO_LARGE=REQUEST_ENTITY_TOO_LARGE PAYLOAD_TOO_LARGE=REQUEST_ENTITY_TOO_LARGE " +
-                             "REQUEST_ENTITY_TOO_LARGE URI_TOO_LONG=REQUEST_URI_TOO_LONG REQUEST_URI_TOO_LONG " +
-                             "UNSUPPORTED_MEDIA_TYPE REQUESTED_RANGE_NOT_SATISFIABLE EXPECTATION_FAILED I_AM_A_TEAPOT=418 " +
-                             "INSUFFICIENT_SPACE_ON_RESOURCE=419 METHOD_FAILURE=420 DESTINATION_LOCKED=421 MISDIRECTED_REQUEST=421 " +
-                             "UNPROCESSABLE_CONTENT=422 UNPROCESSABLE_ENTITY=422 LOCKED=423 FAILED_DEPENDENCY=424 TOO_EARLY=425 " +
-                             "UPGRADE_REQUIRED=426 PRECONDITION_REQUIRED TOO_MANY_REQUESTS REQUEST_HEADER_FIELDS_TOO_LARGE " +
-                             "UNAVAILABLE_FOR_LEGAL_REASONS INTERNAL_SERVER_ERROR NOT_IMPLEMENTED BAD_GATEWAY SERVICE_UNAVAILABLE " +
-                             "GATEWAY_TIMEOUT HTTP_VERSION_NOT_SUPPORTED VARIANT_ALSO_NEGOTIATES=506 INSUFFICIENT_STORAGE=507 " +
-                             "LOOP_DETECTED=508 BANDWIDTH_LIMIT_EXCEEDED=509 NOT_EXTENDED=510 NETWORK_AUTHENTICATION_REQUIRED").split(" ")) {
+                "OK CREATED ACCEPTED NON_AUTHORITATIVE_INFORMATION=203 NO_CONTENT RESET_CONTENT PARTIAL_CONTENT " +
+                "MULTI_STATUS=207 ALREADY_REPORTED=208 IM_USED=226 MULTIPLE_CHOICES MOVED_PERMANENTLY FOUND " +
+                "MOVED_TEMPORARILY=FOUND SEE_OTHER NOT_MODIFIED USE_PROXY TEMPORARY_REDIRECT PERMANENT_REDIRECT " +
+                "BAD_REQUEST UNAUTHORIZED PAYMENT_REQUIRED FORBIDDEN NOT_FOUND METHOD_NOT_ALLOWED NOT_ACCEPTABLE " +
+                "PROXY_AUTHENTICATION_REQUIRED REQUEST_TIMEOUT CONFLICT GONE LENGTH_REQUIRED PRECONDITION_FAILED " +
+                "CONTENT_TOO_LARGE=REQUEST_ENTITY_TOO_LARGE PAYLOAD_TOO_LARGE=REQUEST_ENTITY_TOO_LARGE " +
+                "REQUEST_ENTITY_TOO_LARGE URI_TOO_LONG=REQUEST_URI_TOO_LONG REQUEST_URI_TOO_LONG " +
+                "UNSUPPORTED_MEDIA_TYPE REQUESTED_RANGE_NOT_SATISFIABLE EXPECTATION_FAILED I_AM_A_TEAPOT=418 " +
+                "INSUFFICIENT_SPACE_ON_RESOURCE=419 METHOD_FAILURE=420 DESTINATION_LOCKED=421 MISDIRECTED_REQUEST=421 " +
+                "UNPROCESSABLE_CONTENT=422 UNPROCESSABLE_ENTITY=422 LOCKED=423 FAILED_DEPENDENCY=424 TOO_EARLY=425 " +
+                "UPGRADE_REQUIRED=426 PRECONDITION_REQUIRED TOO_MANY_REQUESTS REQUEST_HEADER_FIELDS_TOO_LARGE " +
+                "UNAVAILABLE_FOR_LEGAL_REASONS INTERNAL_SERVER_ERROR NOT_IMPLEMENTED BAD_GATEWAY SERVICE_UNAVAILABLE " +
+                "GATEWAY_TIMEOUT HTTP_VERSION_NOT_SUPPORTED VARIANT_ALSO_NEGOTIATES=506 INSUFFICIENT_STORAGE=507 " +
+                "LOOP_DETECTED=508 BANDWIDTH_LIMIT_EXCEEDED=509 NOT_EXTENDED=510 NETWORK_AUTHENTICATION_REQUIRED").split(" ")) {
             String[] nameAndTarget = entry.split("=");
             String target = nameAndTarget[nameAndTarget.length - 1];
             STATUSES.put(nameAndTarget[0], Character.isDigit(target.charAt(0)) ? target : "Response.Status." + target);
         }
         for (String entry : ("ALL=WILDCARD APPLICATION_ATOM_XML APPLICATION_FORM_URLENCODED APPLICATION_JSON APPLICATION_OCTET_STREAM " +
-                             "APPLICATION_XHTML_XML APPLICATION_XML MULTIPART_FORM_DATA TEXT_EVENT_STREAM=SERVER_SENT_EVENTS " +
-                             "TEXT_HTML TEXT_PLAIN TEXT_XML").split(" ")) {
+                "APPLICATION_XHTML_XML APPLICATION_XML MULTIPART_FORM_DATA TEXT_EVENT_STREAM=SERVER_SENT_EVENTS " +
+                "TEXT_HTML TEXT_PLAIN TEXT_XML").split(" ")) {
             String[] nameAndTarget = entry.split("=");
             MEDIA_TYPES.put(nameAndTarget[0], nameAndTarget[nameAndTarget.length - 1]);
         }
@@ -113,14 +113,14 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 TypeTree returnType = method.getReturnTypeExpression();
                 J.Annotation mapping = WebToJaxRs.findMapping(method.getLeadingAnnotations());
                 if (returnType == null || !getCursor().getNearestMessage(RESOURCE, false) || mapping == null ||
-                    WebToJaxRs.handlerProblem(method, mapping) != null) {
+                        WebToJaxRs.handlerProblem(method, mapping) != null) {
                     return method;
                 }
                 J.ParameterizedType parameterized = returnType instanceof J.ParameterizedType ? (J.ParameterizedType) returnType : null;
                 J.ParameterizedType wrapper = parameterized != null && parameterized.getTypeParameters() != null &&
-                                              parameterized.getTypeParameters().size() == 1 &&
-                                              TypeUtils.isOfClassType(parameterized.getTypeParameters().get(0).getType(), RESPONSE_ENTITY) &&
-                                              ASYNC_WRAPPERS.stream().anyMatch(w -> TypeUtils.isOfClassType(parameterized.getType(), w)) ? parameterized : null;
+                        parameterized.getTypeParameters().size() == 1 &&
+                        TypeUtils.isOfClassType(parameterized.getTypeParameters().get(0).getType(), RESPONSE_ENTITY) &&
+                        ASYNC_WRAPPERS.stream().anyMatch(w -> TypeUtils.isOfClassType(parameterized.getType(), w)) ? parameterized : null;
                 boolean httpEntity = TypeUtils.isOfClassType(returnType.getType(), HTTP_ENTITY);
                 if (wrapper == null && !httpEntity && !TypeUtils.isOfClassType(returnType.getType(), RESPONSE_ENTITY)) {
                     return mentionsResponseEntity(returnType.getType()) ?
@@ -255,8 +255,8 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
             Object parent = getCursor().getParentTreeCursor().getValue();
             String problem = null;
             if (tree instanceof J.Return && httpEntity && ((J.Return) tree).getExpression() != null &&
-                getCursor().dropParentUntil(t -> t instanceof J.Lambda || t instanceof J.MethodDeclaration).getValue() instanceof J.MethodDeclaration &&
-                !TypeUtils.isOfClassType(((J.Return) tree).getExpression().getType(), RESPONSE_ENTITY)) {
+                    getCursor().dropParentUntil(t -> t instanceof J.Lambda || t instanceof J.MethodDeclaration).getValue() instanceof J.MethodDeclaration &&
+                    !TypeUtils.isOfClassType(((J.Return) tree).getExpression().getType(), RESPONSE_ENTITY)) {
                 stopAfterPreVisit();
                 unconvertible = true;
                 J.Return r = (J.Return) tree;
@@ -295,7 +295,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 List<Expression> arguments = ListUtils.filter(n.getArguments(), a -> !(a instanceof J.Empty));
                 if (TypeUtils.isOfClassType(n.getType(), RESPONSE_ENTITY) ?
                         n.getBody() != null || arguments.isEmpty() || arguments.size() > 2 || status(arguments.get(arguments.size() - 1)) == null ||
-                        TypeUtils.isAssignableTo("org.springframework.util.MultiValueMap", arguments.get(0).getType()) :
+                                TypeUtils.isAssignableTo("org.springframework.util.MultiValueMap", arguments.get(0).getType()) :
                         mentionsResponseEntity(n.getType())) {
                     problem = "This `ResponseEntity` constructor has no JAX-RS equivalent";
                 }
@@ -304,7 +304,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 if (TypeUtils.isOfClassType(ref.getContaining().getType(), RESPONSE_ENTITY)) {
                     stopAfterPreVisit();
                     if (!"ok".equals(ref.getReference().getSimpleName()) || !(parent instanceof J.MethodInvocation) ||
-                        !isPassThrough(((J.MethodInvocation) parent).getMethodType())) {
+                            !isPassThrough(((J.MethodInvocation) parent).getMethodType())) {
                         problem = "`ResponseEntity::" + ref.getReference().getSimpleName() + "` has no JAX-RS equivalent";
                     }
                 }
@@ -326,8 +326,8 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
 
         private boolean allowedPosition(Expression e, Object parent) {
             if (parent instanceof J.MethodInvocation && ((J.MethodInvocation) parent).getSelect() == e &&
-                ((J.MethodInvocation) parent).getMethodType() != null &&
-                isSpringResponse(((J.MethodInvocation) parent).getMethodType().getDeclaringType())) {
+                    ((J.MethodInvocation) parent).getMethodType() != null &&
+                    isSpringResponse(((J.MethodInvocation) parent).getMethodType().getDeclaringType())) {
                 return true;
             }
             if (parent instanceof J.NewClass) {
@@ -335,7 +335,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
             }
             if (parent instanceof J.ParameterizedType) {
                 return ((J.ParameterizedType) parent).getClazz() == e &&
-                       getCursor().getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.NewClass;
+                        getCursor().getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.NewClass;
             }
             return TypeUtils.isOfClassType(e.getType(), RESPONSE_ENTITY) && flowsIntoResult(parent);
         }
@@ -380,7 +380,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 JavaType type = argument == null ? null : argument.getType();
                 return TypeUtils.isOfClassType(type, "java.time.Instant") ? BUILDER + ".lastModified(Date.from(#{any(java.time.Instant)}))" :
                         TypeUtils.isOfClassType(type, "java.time.ZonedDateTime") ? BUILDER + ".lastModified(Date.from(#{any(java.time.ZonedDateTime)}.toInstant()))" :
-                        type == JavaType.Primitive.Long ? BUILDER + ".lastModified(new Date(#{any(long)}))" : null;
+                                type == JavaType.Primitive.Long ? BUILDER + ".lastModified(new Date(#{any(long)}))" : null;
             case "contentType":
                 String mediaType = argument instanceof J.FieldAccess && TypeUtils.isOfClassType(argument.getType(), SPRING_MEDIA_TYPE) ?
                         MEDIA_TYPES.get(((J.FieldAccess) argument).getSimpleName()) : null;
@@ -405,14 +405,14 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
 
     private static boolean isSpringResponse(@Nullable JavaType type) {
         return TypeUtils.isOfClassType(type, RESPONSE_ENTITY) ||
-               TypeUtils.isOfClassType(type, RESPONSE_ENTITY + "$BodyBuilder") ||
-               TypeUtils.isOfClassType(type, RESPONSE_ENTITY + "$HeadersBuilder");
+                TypeUtils.isOfClassType(type, RESPONSE_ENTITY + "$BodyBuilder") ||
+                TypeUtils.isOfClassType(type, RESPONSE_ENTITY + "$HeadersBuilder");
     }
 
     private static boolean mentionsResponseEntity(@Nullable JavaType type) {
         JavaType.Parameterized parameterized = TypeUtils.asParameterized(type);
         return isSpringResponse(type) || parameterized != null &&
-                                         parameterized.getTypeParameters().stream().anyMatch(ResponseEntityToJaxRsResponse::mentionsResponseEntity);
+                parameterized.getTypeParameters().stream().anyMatch(ResponseEntityToJaxRsResponse::mentionsResponseEntity);
     }
 
     private static boolean isPassThrough(JavaType.@Nullable Method method) {

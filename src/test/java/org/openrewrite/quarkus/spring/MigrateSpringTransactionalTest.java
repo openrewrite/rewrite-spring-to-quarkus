@@ -29,83 +29,83 @@ class MigrateSpringTransactionalTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("org.openrewrite.quarkus.spring.MigrateSpringTransactional")
-          .parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(), "spring-tx-6", "jakarta.transaction-api-2"));
+                .parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "spring-tx-6", "jakarta.transaction-api-2"));
     }
 
     @DocumentExample
     @Test
     void convertSpringTransactionalToJakarta() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.transaction.annotation.Transactional;
+                //language=java
+                java(
+                        """
+                                import org.springframework.transaction.annotation.Transactional;
 
-              public class UserService {
-                  @Transactional
-                  public void saveUser() {
-                  }
-              }
-              """,
-            """
-              import jakarta.transaction.Transactional;
+                                public class UserService {
+                                    @Transactional
+                                    public void saveUser() {
+                                    }
+                                }
+                                """,
+                        """
+                                import jakarta.transaction.Transactional;
 
-              public class UserService {
-                  @Transactional
-                  public void saveUser() {
-                  }
-              }
-              """
-          )
+                                public class UserService {
+                                    @Transactional
+                                    public void saveUser() {
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void convertTransactionalOnClass() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.transaction.annotation.Transactional;
+                //language=java
+                java(
+                        """
+                                import org.springframework.transaction.annotation.Transactional;
 
-              @Transactional
-              public class OrderService {
-                  public void createOrder() {
-                  }
+                                @Transactional
+                                public class OrderService {
+                                    public void createOrder() {
+                                    }
 
-                  public void updateOrder() {
-                  }
-              }
-              """,
-            """
-              import jakarta.transaction.Transactional;
+                                    public void updateOrder() {
+                                    }
+                                }
+                                """,
+                        """
+                                import jakarta.transaction.Transactional;
 
-              @Transactional
-              public class OrderService {
-                  public void createOrder() {
-                  }
+                                @Transactional
+                                public class OrderService {
+                                    public void createOrder() {
+                                    }
 
-                  public void updateOrder() {
-                  }
-              }
-              """
-          )
+                                    public void updateOrder() {
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void doNotChangeNonTransactionalClass() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              public class RegularService {
-                  public void doSomething() {
-                  }
-              }
-              """
-          )
+                //language=java
+                java(
+                        """
+                                public class RegularService {
+                                    public void doSomething() {
+                                    }
+                                }
+                                """
+                )
         );
     }
 }

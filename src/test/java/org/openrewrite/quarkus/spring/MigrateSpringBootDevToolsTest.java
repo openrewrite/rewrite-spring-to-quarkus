@@ -34,77 +34,77 @@ class MigrateSpringBootDevToolsTest implements RewriteTest {
     @Test
     void removeDevToolsProperties() {
         rewriteRun(
-          properties(
-            """
-              server.port=8080
-              spring.devtools.restart.enabled=true
-              spring.devtools.livereload.enabled=true
-              spring.application.name=myapp
-              """,
-            """
-              server.port=8080
-              spring.application.name=myapp
-              """,
-            spec -> spec.path("application.properties")
-          )
+                properties(
+                        """
+                                server.port=8080
+                                spring.devtools.restart.enabled=true
+                                spring.devtools.livereload.enabled=true
+                                spring.application.name=myapp
+                                """,
+                        """
+                                server.port=8080
+                                spring.application.name=myapp
+                                """,
+                        spec -> spec.path("application.properties")
+                )
         );
     }
 
     @Test
     void removeAllDevToolsProperties() {
         rewriteRun(
-          properties(
-            """
-              spring.devtools.restart.enabled=true
-              spring.devtools.livereload.enabled=false
-              spring.devtools.restart.exclude=static/**
-              spring.devtools.restart.additional-paths=src/main/resources
-              spring.devtools.restart.additional-exclude=test/**
-              """,
-            "",
-            spec -> spec.path("application.properties")
-          )
+                properties(
+                        """
+                                spring.devtools.restart.enabled=true
+                                spring.devtools.livereload.enabled=false
+                                spring.devtools.restart.exclude=static/**
+                                spring.devtools.restart.additional-paths=src/main/resources
+                                spring.devtools.restart.additional-exclude=test/**
+                                """,
+                        "",
+                        spec -> spec.path("application.properties")
+                )
         );
     }
 
     @Test
     void removeDevToolsYamlKeys() {
         rewriteRun(
-          //language=yaml
-          yaml(
-            """
-              server:
-                port: 8080
-              spring:
-                application:
-                  name: myapp
-                devtools:
-                  restart:
-                    enabled: true
-              """,
-            """
-              server:
-                port: 8080
-              spring:
-                application:
-                  name: myapp
-              """,
-            spec -> spec.path("application.yml")
-          )
+                //language=yaml
+                yaml(
+                        """
+                                server:
+                                  port: 8080
+                                spring:
+                                  application:
+                                    name: myapp
+                                  devtools:
+                                    restart:
+                                      enabled: true
+                                """,
+                        """
+                                server:
+                                  port: 8080
+                                spring:
+                                  application:
+                                    name: myapp
+                                """,
+                        spec -> spec.path("application.yml")
+                )
         );
     }
 
     @Test
     void doNotChangeNonDevToolsProperties() {
         rewriteRun(
-          properties(
-            """
-              server.port=8080
-              spring.application.name=myapp
-              logging.level.root=INFO
-              """,
-            spec -> spec.path("application.properties")
-          )
+                properties(
+                        """
+                                server.port=8080
+                                spring.application.name=myapp
+                                logging.level.root=INFO
+                                """,
+                        spec -> spec.path("application.properties")
+                )
         );
     }
 }
