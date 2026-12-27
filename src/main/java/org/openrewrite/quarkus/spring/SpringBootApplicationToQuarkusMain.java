@@ -89,7 +89,7 @@ public class SpringBootApplicationToQuarkusMain extends Recipe {
                                            !(arg instanceof J.Assignment && "proxyBeanMethods".equals(((J.Assignment) arg).getVariable().printTrimmed(getCursor()))))
                             .map(arg -> "`" + arg.printTrimmed(getCursor()) + "`")
                             .collect(joining(", "));
-                    replacement.add(dropped.isEmpty() ? quarkusMain : SearchResult.found(quarkusMain, "`@QuarkusMain` has no equivalent for " + dropped));
+                    replacement.add(dropped.isEmpty() ? quarkusMain : SearchResult.found(quarkusMain, "`@QuarkusMain` has no equivalent for " + dropped + "."));
                 }
                 if (addScope) {
                     maybeAddImport(APPLICATION_SCOPED);

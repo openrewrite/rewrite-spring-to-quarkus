@@ -77,12 +77,12 @@ public class WebToJaxRs extends Recipe {
                             classDecl.getBody().getStatements().stream().anyMatch(s -> s instanceof J.MethodDeclaration &&
                                     findMapping(((J.MethodDeclaration) s).getLeadingAnnotations()) != null)) {
                             return classDecl.withLeadingAnnotations(ListUtils.map(annotations, a -> a == controller ?
-                                    SearchResult.mergingFound(a, "Spring MVC view controller; migrate to Qute templates manually") : a));
+                                    SearchResult.mergingFound(a, "This Spring MVC controller renders views. Migrate them to Qute templates by hand.") : a));
                         }
 
                         if (resource && !hasSingleClassPath(classDecl)) {
                             return classDecl.withLeadingAnnotations(ListUtils.map(annotations, a -> a == requestMapping ?
-                                    SearchResult.mergingFound(a, "JAX-RS `@Path` supports a single path") : a));
+                                    SearchResult.mergingFound(a, "JAX-RS `@Path` takes only one path, and this mapping has several.") : a));
                         }
 
                         getCursor().putMessage(RESOURCE, resource);
@@ -236,12 +236,12 @@ public class WebToJaxRs extends Recipe {
         if (REQUEST_MAPPING_MATCHER.matches(mapping)) {
             int methods = elements(attribute(mapping, "method")).size();
             String httpMethod = httpMethod(mapping);
-            problem = methods == 0 ? "Spring maps every HTTP method here; add the JAX-RS HTTP method annotation manually" :
-                    methods > 1 ? "JAX-RS needs a separate resource method per HTTP method" :
-                    !JAX_RS_HTTP_METHODS.contains(httpMethod) ? "JAX-RS has no `" + httpMethod + "` HTTP method annotation" : null;
+            problem = methods == 0 ? "Spring accepts every HTTP method here, but JAX-RS needs each one named. Add the right annotation by hand, such as `@GET`." :
+                    methods > 1 ? "JAX-RS needs a separate resource method for each HTTP method, so split this one by hand." :
+                    !JAX_RS_HTTP_METHODS.contains(httpMethod) ? "JAX-RS has no annotation for the `" + httpMethod + "` HTTP method." : null;
         }
         if (elements(attribute(mapping, "value", "path")).size() > 1) {
-            problem = "JAX-RS `@Path` supports a single path";
+            problem = "JAX-RS `@Path` takes only one path, and this mapping has several.";
         }
         for (Statement parameter : handler.getParameters()) {
             if (parameter instanceof J.VariableDeclarations) {
@@ -252,11 +252,11 @@ public class WebToJaxRs extends Recipe {
                 JavaType elementType = array != null ? array.getElemType() :
                         parameterized != null && parameterized.getTypeParameters().size() == 1 ? parameterized.getTypeParameters().get(0) : param.getType();
                 if (TypeUtils.isAssignableTo("org.springframework.web.multipart.MultipartFile", elementType)) {
-                    problem = "Migrate `MultipartFile` to `@RestForm FileUpload` manually";
+                    problem = "This method takes a `MultipartFile`. Change it to a `@RestForm FileUpload` by hand.";
                 } else if (binding != null && attribute(binding, "value", "name") == null &&
                            (TypeUtils.isAssignableTo("java.util.Map", param.getType()) ||
                             TypeUtils.isOfClassType(param.getType(), "org.springframework.http.HttpHeaders"))) {
-                    problem = "Binds all values; migrate to `@Context HttpHeaders` or `@Context UriInfo` manually";
+                    problem = "One parameter here binds every header or request value at once. Change it to `@Context HttpHeaders` or `@Context UriInfo` by hand.";
                 }
             }
         }

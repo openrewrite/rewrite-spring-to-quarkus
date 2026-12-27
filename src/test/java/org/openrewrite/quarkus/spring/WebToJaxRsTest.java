@@ -958,7 +958,7 @@ class WebToJaxRsTest implements RewriteTest {
                   @Path("")
                   public class FileUploadController {
 
-                      /*~~(Migrate `MultipartFile` to `@RestForm FileUpload` manually)~~>*/@PostMapping("/")
+                      /*~~(This method takes a `MultipartFile`. Change it to a `@RestForm FileUpload` by hand.)~~>*/@PostMapping("/")
                       public String handleFileUpload(@RequestParam("file") MultipartFile file) {
                           return file.getOriginalFilename();
                       }
@@ -1004,12 +1004,12 @@ class WebToJaxRsTest implements RewriteTest {
                   @Path("")
                   public class CatalogController {
 
-                      /*~~(Binds all values; migrate to `@Context HttpHeaders` or `@Context UriInfo` manually)~~>*/@GetMapping("/catalog")
+                      /*~~(One parameter here binds every header or request value at once. Change it to `@Context HttpHeaders` or `@Context UriInfo` by hand.)~~>*/@GetMapping("/catalog")
                       public String catalog(@RequestHeader HttpHeaders httpHeaders) {
                           return httpHeaders.getFirst("X-Api-Version");
                       }
 
-                      /*~~(Binds all values; migrate to `@Context HttpHeaders` or `@Context UriInfo` manually)~~>*/@GetMapping("/search")
+                      /*~~(One parameter here binds every header or request value at once. Change it to `@Context HttpHeaders` or `@Context UriInfo` by hand.)~~>*/@GetMapping("/search")
                       public String search(@RequestParam Map<String, String> parameters) {
                           return parameters.get("q");
                       }
@@ -1092,17 +1092,17 @@ class WebToJaxRsTest implements RewriteTest {
                   @Path("")
                   public class GreetingController {
 
-                      /*~~(Spring maps every HTTP method here; add the JAX-RS HTTP method annotation manually)~~>*/@RequestMapping("/greeting")
+                      /*~~(Spring accepts every HTTP method here, but JAX-RS needs each one named. Add the right annotation by hand, such as `@GET`.)~~>*/@RequestMapping("/greeting")
                       public String greeting() {
                           return "Hello World";
                       }
 
-                      /*~~(JAX-RS needs a separate resource method per HTTP method)~~>*/@RequestMapping(value = "/users", method = {RequestMethod.GET, RequestMethod.POST})
+                      /*~~(JAX-RS needs a separate resource method for each HTTP method, so split this one by hand.)~~>*/@RequestMapping(value = "/users", method = {RequestMethod.GET, RequestMethod.POST})
                       public String users() {
                           return "users";
                       }
 
-                      /*~~(JAX-RS has no `TRACE` HTTP method annotation)~~>*/@RequestMapping(value = "/trace", method = RequestMethod.TRACE)
+                      /*~~(JAX-RS has no annotation for the `TRACE` HTTP method.)~~>*/@RequestMapping(value = "/trace", method = RequestMethod.TRACE)
                       public String trace() {
                           return "trace";
                       }
@@ -1268,7 +1268,7 @@ class WebToJaxRsTest implements RewriteTest {
                   @Path("")
                   public class OAuth2WebClientController {
 
-                      /*~~(JAX-RS `@Path` supports a single path)~~>*/@GetMapping(path = { "/webclient", "/public/webclient" })
+                      /*~~(JAX-RS `@Path` takes only one path, and this mapping has several.)~~>*/@GetMapping(path = { "/webclient", "/public/webclient" })
                       public String index() {
                           return "index";
                       }
@@ -1300,7 +1300,7 @@ class WebToJaxRsTest implements RewriteTest {
                   import org.springframework.web.bind.annotation.*;
 
                   @RestController
-                  /*~~(JAX-RS `@Path` supports a single path)~~>*/@RequestMapping({ "/v1", "/v2" })
+                  /*~~(JAX-RS `@Path` takes only one path, and this mapping has several.)~~>*/@RequestMapping({ "/v1", "/v2" })
                   public class UserController {
 
                       @GetMapping("/users")
@@ -1444,7 +1444,7 @@ class WebToJaxRsTest implements RewriteTest {
                   import org.springframework.ui.Model;
                   import org.springframework.web.bind.annotation.*;
 
-                  /*~~(Spring MVC view controller; migrate to Qute templates manually)~~>*/@Controller
+                  /*~~(This Spring MVC controller renders views. Migrate them to Qute templates by hand.)~~>*/@Controller
                   public class GreetingController {
 
                       @GetMapping("/")

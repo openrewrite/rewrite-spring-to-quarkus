@@ -163,7 +163,7 @@ class ReplaceSpringBootApplicationTest implements RewriteTest {
               import io.quarkus.runtime.annotations.QuarkusMain;
               import org.springframework.web.bind.annotation.RestController;
 
-              /*~~(`@QuarkusMain` has no equivalent for `scanBasePackages = "com.example.multimodule"`)~~>*/@QuarkusMain
+              /*~~(`@QuarkusMain` has no equivalent for `scanBasePackages = "com.example.multimodule"`.)~~>*/@QuarkusMain
               @RestController
               public class DemoApplication {
                   public static void main(String[] args) {

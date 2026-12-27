@@ -306,7 +306,7 @@ class SpringAnnotationsToCdiTest implements RewriteTest {
               import org.springframework.web.client.RestTemplate;
 
               class ActuatorServiceApplicationTests {
-                  void shouldReturn200WhenSendingRequestToController(/*~~(CDI does not inject method parameters; inject an `@Inject` field instead)~~>*/@Autowired RestTemplate rest) {
+                  void shouldReturn200WhenSendingRequestToController(/*~~(CDI doesn't inject the parameters of this method. Use an `@Inject` field instead.)~~>*/@Autowired RestTemplate rest) {
                   }
               }
               """
@@ -347,12 +347,12 @@ class SpringAnnotationsToCdiTest implements RewriteTest {
               import java.util.List;
 
               class IntegrationTestsSupport {
-                  /*~~(Optional injection; migrate to `@Inject Instance<T>` manually)~~>*/@Autowired(required = false)
+                  /*~~(CDI has no `required = false`. Inject an `Instance<T>` with `@Inject` instead.)~~>*/@Autowired(required = false)
                   private ConfigurableApplicationContext applicationContext;
 
                   @Produces
                   @ApplicationScoped
-                  RestTemplate restTemplate(/*~~(Optional injection; migrate to `@Inject Instance<T>` manually)~~>*/@Autowired(required = false) List<RestTemplate> mcpSyncClients) {
+                  RestTemplate restTemplate(/*~~(CDI has no `required = false`. Inject an `Instance<T>` with `@Inject` instead.)~~>*/@Autowired(required = false) List<RestTemplate> mcpSyncClients) {
                       return new RestTemplate();
                   }
               }
@@ -426,7 +426,7 @@ class SpringAnnotationsToCdiTest implements RewriteTest {
               import org.springframework.context.annotation.Configuration;
               import org.springframework.web.client.RestTemplate;
 
-              /*~~(CDI has no equivalent of Spring conditional configuration; migrate it manually, e.g. to `@IfBuildProperty`)~~>*/@Configuration
+              /*~~(CDI has no equivalent for Spring's conditional configuration. Replace it by hand, for instance with `@IfBuildProperty`.)~~>*/@Configuration
               @ConditionalOnProperty("feature.enabled")
               class FeatureConfig {
                   @Bean
@@ -466,9 +466,9 @@ class SpringAnnotationsToCdiTest implements RewriteTest {
               import org.springframework.security.config.annotation.web.builders.HttpSecurity;
               import org.springframework.security.web.SecurityFilterChain;
 
-              /*~~(Spring Security configuration has no CDI equivalent; migrate it to Quarkus security manually)~~>*/@Configuration
+              /*~~(CDI has no equivalent for Spring Security configuration. Move it to Quarkus security by hand.)~~>*/@Configuration
               class WebSecurityConfig {
-                  /*~~(Spring Security configuration has no CDI equivalent; migrate it to Quarkus security manually)~~>*/@Bean
+                  /*~~(CDI has no equivalent for Spring Security configuration. Move it to Quarkus security by hand.)~~>*/@Bean
                   SecurityFilterChain securityFilterChain(HttpSecurity http) {
                       return http.build();
                   }

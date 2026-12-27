@@ -69,7 +69,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                 </project>
                 """,
               """
-                <!--~~(Spring Boot application module)~~>--><project>
+                <!--~~(This file belongs to a Spring Boot 3 or 4 application.)~~>--><project>
                     <groupId>com.example</groupId>
                     <artifactId>demo</artifactId>
                     <version>1.0.0</version>
@@ -106,7 +106,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                   }
                   """,
                 """
-                  /*~~(Spring Boot application module)~~>*/import org.springframework.boot.SpringApplication;
+                  /*~~(This file belongs to a Spring Boot 3 or 4 application.)~~>*/import org.springframework.boot.SpringApplication;
                   import org.springframework.boot.autoconfigure.SpringBootApplication;
 
                   @SpringBootApplication
@@ -121,7 +121,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
             srcMainResources(
               properties(
                 "server.port=8081",
-                "~~(Spring Boot application module)~~>server.port=8081",
+                "~~(This file belongs to a Spring Boot 3 or 4 application.)~~>server.port=8081",
                 spec -> spec.path("application.properties")
               )
             )
@@ -158,7 +158,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                 </project>
                 """,
               """
-                <!--~~(Spring Boot application module)~~>--><project>
+                <!--~~(This file belongs to a Spring Boot 3 or 4 application.)~~>--><project>
                     <groupId>com.example</groupId>
                     <artifactId>demo</artifactId>
                     <version>1.0.0</version>
@@ -195,7 +195,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                   }
                   """,
                 """
-                  /*~~(Spring Boot application module)~~>*/import org.springframework.boot.SpringApplication;
+                  /*~~(This file belongs to a Spring Boot 3 or 4 application.)~~>*/import org.springframework.boot.SpringApplication;
                   import org.springframework.boot.autoconfigure.SpringBootApplication;
 
                   @SpringBootApplication
@@ -231,7 +231,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                 </project>
                 """,
               """
-                <!--~~(Spring Boot application module)~~>--><project>
+                <!--~~(This file belongs to a Spring Boot 3 or 4 application.)~~>--><project>
                     <groupId>com.example</groupId>
                     <artifactId>parent</artifactId>
                     <version>1.0.0</version>
@@ -279,7 +279,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                 </project>
                 """,
               """
-                <!--~~(Spring Boot application module)~~>--><project>
+                <!--~~(This file belongs to a Spring Boot 3 or 4 application.)~~>--><project>
                     <parent>
                         <groupId>com.example</groupId>
                         <artifactId>parent</artifactId>
@@ -324,7 +324,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                   }
                   """,
                 """
-                  /*~~(Spring Boot application module)~~>*/import org.springframework.boot.SpringApplication;
+                  /*~~(This file belongs to a Spring Boot 3 or 4 application.)~~>*/import org.springframework.boot.SpringApplication;
                   import org.springframework.boot.autoconfigure.SpringBootApplication;
 
                   @SpringBootApplication
@@ -351,7 +351,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                 </project>
                 """,
               """
-                <!--~~(Spring Boot application module)~~>--><project>
+                <!--~~(This file belongs to a Spring Boot 3 or 4 application.)~~>--><project>
                     <parent>
                         <groupId>com.example</groupId>
                         <artifactId>parent</artifactId>
@@ -372,7 +372,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                   }
                   """,
                 """
-                  /*~~(Spring Boot application module)~~>*/import org.springframework.stereotype.Service;
+                  /*~~(This file belongs to a Spring Boot 3 or 4 application.)~~>*/import org.springframework.stereotype.Service;
 
                   @Service
                   public class GreetingService {
@@ -440,7 +440,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                 </project>
                 """,
               """
-                <!--~~(Spring Boot application module)~~>--><project>
+                <!--~~(This file belongs to a Spring Boot 3 or 4 application.)~~>--><project>
                     <groupId>com.example</groupId>
                     <artifactId>demo</artifactId>
                     <version>1.0.0</version>
@@ -477,7 +477,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
                   }
                   """,
                 """
-                  /*~~(Spring Boot application module)~~>*/import org.springframework.boot.SpringApplication;
+                  /*~~(This file belongs to a Spring Boot 3 or 4 application.)~~>*/import org.springframework.boot.SpringApplication;
                   import org.springframework.boot.autoconfigure.SpringBootApplication;
 
                   @SpringBootApplication
@@ -492,7 +492,7 @@ class ModuleIsSpringBootApplicationTest implements RewriteTest {
             srcMainResources(
               properties(
                 "server.port=8081",
-                "~~(Spring Boot application module)~~>server.port=8081",
+                "~~(This file belongs to a Spring Boot 3 or 4 application.)~~>server.port=8081",
                 spec -> spec.path("config/application.properties")
               ),
               text(

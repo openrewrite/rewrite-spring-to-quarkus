@@ -80,12 +80,12 @@ public class SpringAutowiredToInject extends Recipe {
                             return a;
                         }
                         if (OPTIONAL_AUTOWIRED_MATCHER.matches(a)) {
-                            return SearchResult.found(a, "Optional injection; migrate to `@Inject Instance<T>` manually");
+                            return SearchResult.found(a, "CDI has no `required = false`. Inject an `Instance<T>` with `@Inject` instead.");
                         }
                         Cursor annotated = getCursor().getParentTreeCursor();
                         if (annotated.getValue() instanceof J.VariableDeclarations &&
                             annotated.getParentTreeCursor().getValue() instanceof J.MethodDeclaration) {
-                            return SearchResult.found(a, "CDI does not inject method parameters; inject an `@Inject` field instead");
+                            return SearchResult.found(a, "CDI doesn't inject the parameters of this method. Use an `@Inject` field instead.");
                         }
                         maybeRemoveImport(AUTOWIRED_FQN);
                         maybeAddImport(INJECT_FQN);

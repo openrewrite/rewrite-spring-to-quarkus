@@ -585,13 +585,13 @@ class ResponseEntityToJaxRsResponseTest implements RewriteTest {
                       HttpHeaders headers = new HttpHeaders();
                       headers.setContentLength(content.length);
                       return ResponseEntity.ok()
-                              ./*~~(`headers(..)` has no JAX-RS equivalent; convert this method to `jakarta.ws.rs.core.Response` manually)~~>*/headers(headers)
+                              ./*~~(`headers(..)` has no JAX-RS equivalent. Convert this method to `jakarta.ws.rs.core.Response` by hand.)~~>*/headers(headers)
                               .body(content);
                   }
 
                   @GetMapping("/latest")
                   ResponseEntity<byte[]> latest(byte[] content) {
-                      return /*~~(This `ResponseEntity` is not built here; convert this method to `jakarta.ws.rs.core.Response` manually)~~>*/download("latest", content);
+                      return /*~~(This `ResponseEntity` comes from another method. Convert this method to `jakarta.ws.rs.core.Response` by hand.)~~>*/download("latest", content);
                   }
               }
               """
@@ -629,7 +629,7 @@ class ResponseEntityToJaxRsResponseTest implements RewriteTest {
               @RequestMapping("/api/v1/messages")
               class MessageResource {
                   @GetMapping
-                  fun latest(messages: List<String>): /*~~(Only Java sources are converted; convert this method to `jakarta.ws.rs.core.Response` manually)~~>*/ResponseEntity<List<String>> {
+                  fun latest(messages: List<String>): /*~~(This recipe only converts Java sources. Convert this method to `jakarta.ws.rs.core.Response` by hand.)~~>*/ResponseEntity<List<String>> {
                       return with(ResponseEntity.ok()) {
                           header("lastMessageId", messages.last())
                           body(messages)
