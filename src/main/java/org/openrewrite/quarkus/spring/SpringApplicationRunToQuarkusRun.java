@@ -71,10 +71,10 @@ public class SpringApplicationRunToQuarkusRun extends Recipe {
                         }
                         List<Expression> args = applicationArguments(mi);
                         if (args == null) {
-                            return SearchResult.found(mi, "Move the `SpringApplication` customization to Quarkus configuration, then call `Quarkus.run(args)`");
+                            return SearchResult.found(mi, "Move the `SpringApplication` customization to the Quarkus configuration, then call `Quarkus.run(args)`.");
                         }
                         if (!isStandaloneStatement()) {
-                            return SearchResult.found(mi, "`Quarkus.run(args)` returns `void`, so the use of the application context has to be migrated manually");
+                            return SearchResult.found(mi, "`Quarkus.run(args)` returns `void`, so there is no application context to use here. Migrate the code that needs it by hand.");
                         }
                         maybeRemoveImport("org.springframework.boot.SpringApplication");
                         maybeRemoveImport("org.springframework.boot.builder.SpringApplicationBuilder");

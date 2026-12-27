@@ -529,7 +529,7 @@ class SpringBeanToCdiProducesTest implements RewriteTest {
               import org.springframework.web.client.RestTemplate;
 
               class AppConfig {
-                  /*~~(Spring called `destroyMethod = "close"` on this bean; call it from the producer or a `@Disposes` method)~~>*/@Produces
+                  /*~~(Spring ran `destroyMethod = "close"` on this bean, but CDI doesn't. Do that in the producer or a `@Disposes` method instead.)~~>*/@Produces
                   @ApplicationScoped
                   RestTemplate restTemplate() {
                       return new RestTemplate();
@@ -565,7 +565,7 @@ class SpringBeanToCdiProducesTest implements RewriteTest {
 
               class AppConfig {
                   @Bean
-                  /*~~(CDI has no equivalent of the Spring `refresh` scope)~~>*/@Scope("refresh")
+                  /*~~(CDI has no equivalent for Spring's `refresh` scope, so this bean wasn't converted.)~~>*/@Scope("refresh")
                   RestTemplate restTemplate() {
                       return new RestTemplate();
                   }
@@ -627,7 +627,7 @@ class SpringBeanToCdiProducesTest implements RewriteTest {
                       return new RestTemplate();
                   }
 
-                  /*~~(Spring Security configuration has no CDI equivalent; migrate it to Quarkus security manually)~~>*/@Bean
+                  /*~~(CDI has no equivalent for Spring Security configuration. Move it to Quarkus security by hand.)~~>*/@Bean
                   SecurityFilterChain securityFilterChain(HttpSecurity http) {
                       return http.build();
                   }

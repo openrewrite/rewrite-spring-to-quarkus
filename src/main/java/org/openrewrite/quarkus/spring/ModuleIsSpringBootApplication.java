@@ -160,7 +160,7 @@ public class ModuleIsSpringBootApplication extends ScanningRecipe<ModuleIsSpring
                 if (tree instanceof SourceFile &&
                     !isNestedResource(((SourceFile) tree).getSourcePath()) &&
                     tree.getMarkers().findFirst(JavaProject.class).filter(modules::contains).isPresent()) {
-                    return SearchResult.found(tree, "Spring Boot application module");
+                    return SearchResult.found(tree, "This file belongs to a Spring Boot 3 or 4 application.");
                 }
                 return tree;
             }

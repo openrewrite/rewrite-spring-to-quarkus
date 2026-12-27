@@ -285,7 +285,7 @@ class SpringApplicationRunToQuarkusRunTest implements RewriteTest {
 
               public class Application {
                   public static void main(String[] args) {
-                      ConfigurableApplicationContext context = /*~~(`Quarkus.run(args)` returns `void`, so the use of the application context has to be migrated manually)~~>*/SpringApplication.run(Application.class, args);
+                      ConfigurableApplicationContext context = /*~~(`Quarkus.run(args)` returns `void`, so there is no application context to use here. Migrate the code that needs it by hand.)~~>*/SpringApplication.run(Application.class, args);
                       context.getBean(Object.class);
                   }
               }
@@ -307,7 +307,7 @@ class SpringApplicationRunToQuarkusRunTest implements RewriteTest {
 
               public class BatchProcessingApplication {
                   public static void main(String[] args) {
-                      System.exit(SpringApplication.exit(/*~~(`Quarkus.run(args)` returns `void`, so the use of the application context has to be migrated manually)~~>*/SpringApplication.run(BatchProcessingApplication.class, args)));
+                      System.exit(SpringApplication.exit(/*~~(`Quarkus.run(args)` returns `void`, so there is no application context to use here. Migrate the code that needs it by hand.)~~>*/SpringApplication.run(BatchProcessingApplication.class, args)));
                   }
               }
               """
@@ -331,7 +331,7 @@ class SpringApplicationRunToQuarkusRunTest implements RewriteTest {
 
               fun main(args: Array<String>) {
                   // close the application context to shut down the custom ExecutorService
-                  /*~~(`Quarkus.run(args)` returns `void`, so the use of the application context has to be migrated manually)~~>*/runApplication<AsyncMethodApplication>(*args).close()
+                  /*~~(`Quarkus.run(args)` returns `void`, so there is no application context to use here. Migrate the code that needs it by hand.)~~>*/runApplication<AsyncMethodApplication>(*args).close()
               }
               """
           )
@@ -363,7 +363,7 @@ class SpringApplicationRunToQuarkusRunTest implements RewriteTest {
                   public static void main(String[] args) {
                       SpringApplication application = new SpringApplication(WebClientApplication.class);
                       application.setWebApplicationType(WebApplicationType.NONE);
-                      /*~~(Move the `SpringApplication` customization to Quarkus configuration, then call `Quarkus.run(args)`)~~>*/application.run(args);
+                      /*~~(Move the `SpringApplication` customization to the Quarkus configuration, then call `Quarkus.run(args)`.)~~>*/application.run(args);
                   }
               }
               """
@@ -388,7 +388,7 @@ class SpringApplicationRunToQuarkusRunTest implements RewriteTest {
 
               public class CustomerServiceApplication {
                   public static void main(String[] args) {
-                      /*~~(Move the `SpringApplication` customization to Quarkus configuration, then call `Quarkus.run(args)`)~~>*/new SpringApplicationBuilder(CustomerServiceApplication.class)
+                      /*~~(Move the `SpringApplication` customization to the Quarkus configuration, then call `Quarkus.run(args)`.)~~>*/new SpringApplicationBuilder(CustomerServiceApplication.class)
                           .web(WebApplicationType.NONE)
                           .run(args);
                   }
@@ -416,7 +416,7 @@ class SpringApplicationRunToQuarkusRunTest implements RewriteTest {
               class MyApplication
 
               fun main(args: Array<String>) {
-                  /*~~(Move the `SpringApplication` customization to Quarkus configuration, then call `Quarkus.run(args)`)~~>*/runApplication<MyApplication>(*args) {
+                  /*~~(Move the `SpringApplication` customization to the Quarkus configuration, then call `Quarkus.run(args)`.)~~>*/runApplication<MyApplication>(*args) {
                       setBannerMode(Banner.Mode.OFF)
                   }
               }

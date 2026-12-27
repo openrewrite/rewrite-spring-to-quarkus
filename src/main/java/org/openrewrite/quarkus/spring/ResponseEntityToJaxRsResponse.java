@@ -50,7 +50,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
     private static final String RESOURCE = "IS_JAX_RS_RESOURCE";
     private static final String RESPONSE_NAME_TAKEN = "RESPONSE_NAME_TAKEN";
     private static final String CONVERT = "CONVERT_TO_RESPONSE";
-    private static final String MANUALLY = "; convert this method to `jakarta.ws.rs.core.Response` manually";
+    private static final String MANUALLY = " Convert this method to `jakarta.ws.rs.core.Response` by hand.";
 
     private static final Map<String, String> STATUSES = new HashMap<>();
     private static final Map<String, String> MEDIA_TYPES = new HashMap<>();
@@ -124,13 +124,13 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 boolean httpEntity = TypeUtils.isOfClassType(returnType.getType(), HTTP_ENTITY);
                 if (wrapper == null && !httpEntity && !TypeUtils.isOfClassType(returnType.getType(), RESPONSE_ENTITY)) {
                     return mentionsResponseEntity(returnType.getType()) ?
-                            method.withReturnTypeExpression(SearchResult.mergingFound(returnType, "Unsupported return type" + MANUALLY)) : method;
+                            method.withReturnTypeExpression(SearchResult.mergingFound(returnType, "This return type can't be converted automatically." + MANUALLY)) : method;
                 }
 
-                String problem = getCursor().firstEnclosing(J.CompilationUnit.class) == null ? "Only Java sources are converted" :
+                String problem = getCursor().firstEnclosing(J.CompilationUnit.class) == null ? "This recipe only converts Java sources." :
                         method.getBody() == null || TypeUtils.findOverriddenMethod(method.getMethodType()).isPresent() ?
-                                "This method and its overrides must change together" :
-                                getCursor().getNearestMessage(RESPONSE_NAME_TAKEN, false) ? "Another `Response` type is in scope" : null;
+                                "This method has to change together with the ones it overrides or that override it." :
+                                getCursor().getNearestMessage(RESPONSE_NAME_TAKEN, false) ? "This file already has another type named `Response`." : null;
                 if (problem != null) {
                     return method.withReturnTypeExpression(SearchResult.mergingFound(returnType, problem + MANUALLY));
                 }
@@ -260,13 +260,13 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 stopAfterPreVisit();
                 unconvertible = true;
                 J.Return r = (J.Return) tree;
-                return r.withExpression(SearchResult.mergingFound(r.getExpression(), "This `HttpEntity` is not a `ResponseEntity`" + MANUALLY));
+                return r.withExpression(SearchResult.mergingFound(r.getExpression(), "This `HttpEntity` isn't a `ResponseEntity`." + MANUALLY));
             }
             if (tree instanceof J.VariableDeclarations && mentionsResponseEntity(((J.VariableDeclarations) tree).getType())) {
                 stopAfterPreVisit();
                 unconvertible = true;
                 J.VariableDeclarations v = (J.VariableDeclarations) tree;
-                String description = "This `ResponseEntity` variable cannot be converted" + MANUALLY;
+                String description = "This variable holds a `ResponseEntity`, which can't be converted automatically." + MANUALLY;
                 return v.getTypeExpression() == null ? SearchResult.mergingFound(v, description) :
                         v.withTypeExpression(SearchResult.mergingFound(v.getTypeExpression(), description));
             }
@@ -280,14 +280,14 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                 JavaType.Method type = m.getMethodType();
                 if (type != null && isSpringResponse(type.getDeclaringType())) {
                     if (jaxRsTemplate(m) == null) {
-                        problem = "`" + m.getSimpleName() + "(..)` has no JAX-RS equivalent";
+                        problem = "`" + m.getSimpleName() + "(..)` has no JAX-RS equivalent.";
                     }
                 } else if (!isPassThrough(type)) {
                     foreign = true;
                     if (mentionsResponseEntity(m.getType()) && flowsIntoResult(parent)) {
-                        problem = "This `ResponseEntity` is not built here";
+                        problem = "This `ResponseEntity` comes from another method.";
                     } else if (m.getSelect() != null && mentionsResponseEntity(m.getSelect().getType())) {
-                        problem = "`" + m.getSimpleName() + "(..)` has no JAX-RS equivalent";
+                        problem = "`" + m.getSimpleName() + "(..)` has no JAX-RS equivalent.";
                     }
                 }
             } else if (e instanceof J.NewClass) {
@@ -297,7 +297,7 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                         n.getBody() != null || arguments.isEmpty() || arguments.size() > 2 || status(arguments.get(arguments.size() - 1)) == null ||
                         TypeUtils.isAssignableTo("org.springframework.util.MultiValueMap", arguments.get(0).getType()) :
                         mentionsResponseEntity(n.getType())) {
-                    problem = "This `ResponseEntity` constructor has no JAX-RS equivalent";
+                    problem = "This `ResponseEntity` constructor has no JAX-RS equivalent.";
                 }
             } else if (e instanceof J.MemberReference) {
                 J.MemberReference ref = (J.MemberReference) e;
@@ -305,14 +305,14 @@ public class ResponseEntityToJaxRsResponse extends Recipe {
                     stopAfterPreVisit();
                     if (!"ok".equals(ref.getReference().getSimpleName()) || !(parent instanceof J.MethodInvocation) ||
                         !isPassThrough(((J.MethodInvocation) parent).getMethodType())) {
-                        problem = "`ResponseEntity::" + ref.getReference().getSimpleName() + "` has no JAX-RS equivalent";
+                        problem = "`ResponseEntity::" + ref.getReference().getSimpleName() + "` has no JAX-RS equivalent.";
                     }
                 }
             } else if (e instanceof J.Identifier && ((J.Identifier) e).getFieldType() != null && mentionsResponseEntity(e.getType())) {
-                problem = "This `ResponseEntity` variable cannot be converted";
+                problem = "This variable holds a `ResponseEntity`, which can't be converted automatically.";
             }
             if (problem == null && !foreign && isSpringResponse(e.getType()) && !allowedPosition(e, parent)) {
-                problem = "This `ResponseEntity` is used where a JAX-RS `Response` does not fit";
+                problem = "A JAX-RS `Response` doesn't fit where this `ResponseEntity` is used.";
             }
             if (problem == null) {
                 return tree;

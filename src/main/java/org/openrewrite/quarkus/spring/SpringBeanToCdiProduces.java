@@ -62,8 +62,8 @@ public class SpringBeanToCdiProduces extends Recipe {
         CDI_SCOPES.put("session", "jakarta.enterprise.context.SessionScoped");
     }
 
-    static final String SPRING_SECURITY = "Spring Security configuration has no CDI equivalent; migrate it to Quarkus security manually";
-    static final String CONDITIONAL_CONFIGURATION = "CDI has no equivalent of Spring conditional configuration; migrate it manually, e.g. to `@IfBuildProperty`";
+    static final String SPRING_SECURITY = "CDI has no equivalent for Spring Security configuration. Move it to Quarkus security by hand.";
+    static final String CONDITIONAL_CONFIGURATION = "CDI has no equivalent for Spring's conditional configuration. Replace it by hand, for instance with `@IfBuildProperty`.";
 
     String displayName = "Replace Spring `@Bean` with CDI `@Produces`";
 
@@ -101,7 +101,7 @@ public class SpringBeanToCdiProduces extends Recipe {
                         String cdiScope = CDI_SCOPES.get(springScope);
                         if (cdiScope == null) {
                             return m.withLeadingAnnotations(ListUtils.map(annotations, a -> a == scope ?
-                                    SearchResult.found(a, "CDI has no equivalent of the Spring `" + springScope + "` scope") : a));
+                                    SearchResult.found(a, "CDI has no equivalent for Spring's `" + springScope + "` scope, so this bean wasn't converted.") : a));
                         }
 
                         maybeRemoveImport(BEAN_FQN);
@@ -121,11 +121,11 @@ public class SpringBeanToCdiProduces extends Recipe {
                         for (String lifecycleMethod : Arrays.asList("initMethod", "destroyMethod")) {
                             Expression methodName = attribute(bean, lifecycleMethod);
                             if (methodName != null && !J.Literal.isLiteralValue(methodName, "")) {
-                                lifecycle.add(lifecycleMethod + " = " + methodName.printTrimmed(getCursor()));
+                                lifecycle.add("`" + lifecycleMethod + " = " + methodName.printTrimmed(getCursor()) + "`");
                             }
                         }
                         cdiAnnotations.add(lifecycle.isEmpty() ? produces : SearchResult.found(produces,
-                                "Spring called `" + String.join(", ", lifecycle) + "` on this bean; call it from the producer or a `@Disposes` method"));
+                                "Spring ran " + String.join(" and ", lifecycle) + " on this bean, but CDI doesn't. Do that in the producer or a `@Disposes` method instead."));
                         maybeAddImport(PRODUCES_FQN);
                         List<Expression> names = elements(attribute(bean, "value", "name"));
                         if (!names.isEmpty()) {

@@ -49,7 +49,7 @@ public class RepositoryHasSpringBootApplication extends ScanningRecipe<ModuleIsS
         return new TreeVisitor<Tree, ExecutionContext>() {
             @Override
             public @Nullable Tree visit(@Nullable Tree tree, ExecutionContext ctx) {
-                return tree instanceof SourceFile ? SearchResult.found(tree, "Repository has a Spring Boot application") : tree;
+                return tree instanceof SourceFile ? SearchResult.found(tree, "This repository contains a Spring Boot 3 or 4 application.") : tree;
             }
         };
     }
